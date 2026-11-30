@@ -104,6 +104,119 @@
         </div>
       </div>
 
+      <div class="update-card" data-tags="feature">
+        <div class="update-icon">🔔</div>
+        <div class="update-body">
+          <div class="update-title">
+            リアクション通知設定を追加
+            <span class="update-date">2026/12/01</span>
+            <span class="tag tag-feature">新機能</span>
+          </div>
+          <ul>
+            <li>
+              <code>/リアクション通知設定</code> で
+              設定の一覧・新規作成・編集・削除ができます
+              <span class="tag tag-feature">新機能</span>
+            </li>
+            <li>
+              設定名／対象チャンネル／対象絵文字（複数行・空欄で全て）／
+              送信先チャンネル（未設定ならDM）／送信時本文を設定できます
+              <span class="tag tag-feature">新機能</span>
+            </li>
+            <li>
+              プロフィールv2導入時は<strong>プロフカード</strong>、
+              未導入時はプロフカード風のEmbedで通知します
+              <span class="tag tag-feature">新機能</span>
+            </li>
+            <li>
+              通知には<strong>押下された絵文字・投稿者へのメンション・
+              メッセージリンク・送信時本文</strong>を表示します
+              <span class="tag tag-feature">新機能</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="bug profile">
+        <div class="update-icon">🧩</div>
+        <div class="update-body">
+          <div class="update-title">
+            プロフィールカードの色設定を改善
+            <span class="update-date">2026/12/01</span>
+            <span class="tag tag-bug">バグ修正</span>
+          </div>
+          <ul>
+            <li>
+              固定色と<strong>色参照ロールを併用</strong>できるようになりました
+            </li>
+            <li>
+              色参照ロールが設定されている場合は
+              <strong>ロールの色を優先</strong>して使用します
+            </li>
+            <li>
+              メンバーがいずれの対象ロールも持っていない場合は
+              <strong>固定色</strong>を使用します
+            </li>
+            <li>
+              <a href="features/profile-v2">
+                詳しい使い方はこちら
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- v1.9.9 — VCインチャのプロフィールカードが残る問題・フォーラム作成エラーを修正 -->
+      <!-- ========================================================= -->
+
+      <div class="update-version">
+        <div class="version-badge">v1.9.9</div>
+        <p class="version-date">2026年11月</p>
+      </div>
+
+      <div class="update-card" data-tags="bug profile">
+        <div class="update-icon">🧩</div>
+        <div class="update-body">
+          <div class="update-title">
+            VCインチャのプロフィールカードが残る問題を修正
+            <span class="update-date">2026/11/26</span>
+            <span class="tag tag-bug">バグ修正</span>
+          </div>
+          <ul>
+            <li>
+              VCへの<strong>入室と退出がほぼ同時</strong>に起きたとき、
+              プロフィールカードが削除されずに残ることがある問題を修正しました
+            </li>
+            <li>
+              退出やVCの移動が先に処理された場合は、
+              あとから表示されたカードを自動で削除します
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="bug info">
+        <div class="update-icon">📂</div>
+        <div class="update-body">
+          <div class="update-title">
+            テンプレチャンネル設定でフォーラムチャンネルを作成できない問題を修正
+            <span class="update-date">2026/11/26</span>
+            <span class="tag tag-bug">バグ修正</span>
+          </div>
+          <ul>
+            <li>
+              「📄 テンプレ設定」で<strong>フォーラム</strong>タイプのチャンネルを登録し、
+              「🚀 作成」を実行するとエラーになり作成できなかった問題を修正しました
+            </li>
+            <li>
+              テキスト／VC／フォーラム／ステージの
+              すべてのタイプで一括作成できるようになりました
+            </li>
+          </ul>
+        </div>
+      </div>
+
       <!-- ========================================================= -->
       <!-- v1.9.8 — 画像の期限切れ対策・スタンプ座標の一括設定 -->
       <!-- ========================================================= -->
@@ -2801,6 +2914,13 @@
             </li>
           </ul>
         </div>
+      </div>
+
+      <div class="load-more">
+        <button type="button" class="btn btn-outline"
+                id="updates-load-more" hidden>
+          もっと見る（残り <span data-remaining>0</span> バージョン）
+        </button>
       </div>
 
       <!-- ========================================================= -->
