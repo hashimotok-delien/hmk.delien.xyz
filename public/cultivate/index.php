@@ -479,14 +479,12 @@ main{
                   <div class="t">どの設定を変更しますか？</div>
                   <div class="f"><div class="fname">コマンド設定</div><div class="fval">⌨️接頭辞変更(デフォルト<span class="shot-code">!?</span>)</div></div>
                   <div class="f"><div class="fname">VC設定</div><div class="fval">🤖Bot接続時自動人数調整</div></div>
-                  <div class="f"><div class="fname">投稿設定</div><div class="fval">🖼️画像投稿スポイラー判定</div></div>
                   <div class="f"><div class="fname">プロフィール設定</div><div class="fval">👤プロフィールv1設定</div></div>
                   <div class="foot">Cultivate</div>
                 </div>
                 <div class="shot-btns">
                   <span class="shot-btn green">⌨️</span>
                   <span class="shot-btn green">🤖</span>
-                  <span class="shot-btn green">🖼️</span>
                   <span class="shot-btn green">👤</span>
                   <span class="shot-btn green">🔄</span>
                 </div>
@@ -502,7 +500,7 @@ main{
           迷わず目的の設定にたどり着けます。
         </p>
         <ul>
-          <li>接頭辞・VC人数調整・スポイラー判定などをボタン操作で変更</li>
+          <li>接頭辞・VC人数調整などをボタン操作で変更</li>
           <li>実行できるのは管理者権限を持つメンバーだけ</li>
           <li>「🔄」でパネルを最新の状態に再描画</li>
         </ul>

@@ -55,9 +55,6 @@
           <button type="button" class="preview-tab" role="tab"
                   aria-selected="false" tabindex="-1"
                   data-screen="prefix">接頭辞変更</button>
-          <button type="button" class="preview-tab" role="tab"
-                  aria-selected="false" tabindex="-1"
-                  data-screen="spoiler">スポイラー判定</button>
         </div>
 
         <!-- 設定パネル -->
@@ -90,10 +87,6 @@
                           <div class="dc-field-value">🤖Bot接続時自動人数調整</div>
                         </div>
                         <div class="dc-embed-field">
-                          <div class="dc-field-name">投稿設定</div>
-                          <div class="dc-field-value">🖼️画像投稿スポイラー判定</div>
-                        </div>
-                        <div class="dc-embed-field">
                           <div class="dc-field-name">プロフィール設定</div>
                           <div class="dc-field-value">👤プロフィールv1設定</div>
                           <div class="dc-field-value">🧑‍⚖️プロフ審査設定</div>
@@ -109,8 +102,6 @@
                                 aria-pressed="true" title="接頭辞変更">⌨️</button>
                         <button type="button" class="dc-button" data-note="vc"
                                 aria-pressed="false" title="Bot接続時自動人数調整">🤖</button>
-                        <button type="button" class="dc-button" data-note="spoiler"
-                                aria-pressed="false" title="画像投稿スポイラー判定">🖼️</button>
                         <button type="button" class="dc-button" data-note="profile"
                                 aria-pressed="false" title="プロフィールv1設定">👤</button>
                         <button type="button" class="dc-button" data-note="judging"
@@ -144,14 +135,6 @@
                   VC の人数制限を自動で調整します。
                 </p>
                 <a href="vc-control">詳細を見る →</a>
-              </div>
-              <div class="preview-note" data-note="spoiler" hidden>
-                <h3>🖼️ 画像投稿スポイラー判定</h3>
-                <p>
-                  スポイラー必須チャンネルを設定し、指定チャンネルでスポイラーなしの
-                  画像が投稿された場合に自動で削除します。
-                </p>
-                <a href="spoiler-check">詳細を見る →</a>
               </div>
               <div class="preview-note" data-note="profile" hidden>
                 <h3>👤 プロフィール設定</h3>
@@ -242,76 +225,6 @@
           </div>
         </div>
 
-        <!-- スポイラー判定 -->
-        <div class="preview-screen" role="tabpanel"
-             aria-label="スポイラー判定" data-screen="spoiler" hidden>
-          <div class="preview-body">
-            <div>
-              <div class="dc-frame">
-                <div class="dc-frame-bar">
-                  <span class="dc-hash">#</span><b>設定パネル</b>
-                  <span class="dc-frame-badge">プレビュー</span>
-                </div>
-                <div class="dc-body">
-                  <div class="dc-message">
-                    <div class="dc-avatar">⚙️</div>
-                    <div class="dc-message-main">
-                      <div class="dc-message-head">
-                        <b>Cultivate</b>
-                        <span class="dc-bot-tag">BOT</span>
-                        <span class="dc-time">今日 20:02</span>
-                      </div>
-                      <div class="dc-embed">
-                        <div class="dc-embed-title">スポイラー必須設定（プレビュー）</div>
-                        <div class="dc-embed-desc">
-                          <strong>スポイラー必須チャンネル設定</strong><br>
-                          #spoiler-check, #nsfw-check
-                        </div>
-                        <div class="dc-embed-field">
-                          <div class="dc-field-name">設定説明</div>
-                          <div class="dc-field-value">
-                            以下から設定項目を選んでください。<br><br>
-                            ・スポイラー必須チャンネル設定 — スポイラーを必須にする
-                            チャンネルを複数選択<br><br>
-                            ※ 変更は一旦一時保存され、<strong>保存</strong> を押すまで
-                            DB には反映されません。
-                          </div>
-                        </div>
-                      </div>
-                      <div class="dc-select">
-                        <span>スポイラー必須設定項目を選んでね</span>
-                        <span class="dc-select-caret">▾</span>
-                      </div>
-                      <div class="dc-buttons">
-                        <button type="button" class="dc-button green">保存</button>
-                        <button type="button" class="dc-button danger">キャンセル</button>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <p class="preview-caption">
-                ▲ スポイラー必須設定画面の再現例。チャンネルを選ぶと
-                プレビューに反映され、「保存」で DB に確定します。
-              </p>
-            </div>
-
-            <div class="preview-notes">
-              <div class="preview-note is-active" data-note="spoiler-detail">
-                <h3>🖼️ スポイラー判定の設定</h3>
-                <p>
-                  セレクトから「スポイラー必須チャンネル設定」を選び、
-                  対象チャンネルを複数選択できます。
-                </p>
-                <p>
-                  未保存の変更がある場合は埋め込みの色とタイトルで判別できます。
-                </p>
-                <a href="spoiler-check">詳細を見る →</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
         <p class="preview-caption">
           ※ 画像・日時・チャンネル名は説明用のサンプルです。実際の表示とは一部異なります。
         </p>
@@ -338,10 +251,6 @@
           <tr>
             <td>�️ プロフィールチャンネル設定</td>
             <td>指定したチャンネルへの投稿を自動的にプロフィールとして記録します</td>
-          </tr>
-          <tr>
-            <td>�🔞 画像投稿スポイラー判定</td>
-            <td>画像投稿時のスポイラー判定機能の ON/OFF</td>
           </tr>
           <tr>
             <td>⌨️ 接頭辞変更</td>
