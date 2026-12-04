@@ -44,7 +44,6 @@
         "fields": [
           {"name": "コマンド設定", "value": "⌨️接頭辞変更(デフォルト`!?`)"},
           {"name": "VC設定", "value": "🤖Bot接続時自動人数調整"},
-          {"name": "投稿設定", "value": "🖼️画像投稿スポイラー判定"},
           {"name": "パネル更新", "value": "🔄 パネル更新"}
         ],
         "footer": "Cultivate"
@@ -52,7 +51,6 @@
       "buttons": [
         {"label": "⌨️", "title": "接頭辞変更"},
         {"label": "🤖", "style": "green", "title": "Bot接続時自動人数調整"},
-        {"label": "🖼️", "title": "画像投稿スポイラー判定"},
         {"label": "🔄", "title": "パネル更新"}
       ],
       "caption": "▲ <code>/設定パネル</code> の 🤖 ボタンを押すと「Bot接続時自動人数調整」の ON / OFF が切り替わり、結果が実行者だけに表示されます。"

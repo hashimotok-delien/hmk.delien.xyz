@@ -60,7 +60,10 @@
           <tr>
             <td>VOICEVOX の話者</td>
             <td>VOICEVOX Engine の起動が必要</td>
-            <td>未起動の場合は edge-tts の既定音声で読み上げます。</td>
+            <td>
+              未起動の場合は WEB版 VOICEVOX API（低速）で読み上げます。
+              それも失敗する場合は edge-tts の既定音声になります。
+            </td>
           </tr>
           <tr>
             <td>読み上げ辞書</td>
