@@ -3,6 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script>
+// リロード時だけ先頭へ戻す（戻る/進むのスクロール復元は維持）
+(function(){
+  var nav = window.performance && performance.getEntriesByType
+    ? performance.getEntriesByType("navigation")[0]
+    : null;
+  var isReload = nav
+    ? nav.type === "reload"
+    : (performance.navigation && performance.navigation.type === 1);
+  if (!isReload) return;
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  function toTop(){
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, 0);
+    root.style.scrollBehavior = prev;
+  }
+  toTop();
+  document.addEventListener("DOMContentLoaded", toTop, { once: true });
+  window.addEventListener("load", toTop, { once: true });
+})();
+</script>
 <title>けい Portfolio</title>
 <meta name="description" content="けい（hashimotok）のポートフォリオ。Discord Bot「Cultivate」「RoyalGuide」、予定管理システム「DeLien Calendar」、Windows向けオーディオミキサー「PulseWeaver」などの制作物と、Web・Bot・デスクトップアプリ開発のスキルを紹介します。">
 <meta property="og:type" content="website">
