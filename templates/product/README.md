@@ -56,7 +56,7 @@ Copy-Item templates\product public\<slug> -Recurse
 
 | 変数 | 内容 |
 |---|---|
-| `$PRODUCT_NAME` | 表示名（例: `Cultivate`） |
+| `$PRODUCT_NAME` | 表示名（例: `𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮`） |
 | `$PRODUCT_EMOJI` | ロゴ横の絵文字（不要なら `''`） |
 | `$PRODUCT_SLUG` | フォルダ名。ランディングのページ遷移アニメの判定に使用 |
 | `$LOGO_LABEL` | ヘッダーロゴのラベル（`Bot` / `Premium` など。各ページで上書き可） |

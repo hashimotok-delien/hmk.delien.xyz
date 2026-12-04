@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Cultivate Premium プラン - Cultivate</title>
-  <meta name="description" content="Cultivate のプレミアムプラン。シルバー・ゴールド・ダイヤモンドの3プランから、あなたのサーバーに合ったプランを選択できます。">
+  <title>𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮 Premium プラン - 𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮</title>
+  <meta name="description" content="𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮 のプレミアムプラン。シルバー・ゴールド・ダイヤモンドの3プランから、あなたのサーバーに合ったプランを選択できます。">
   <link rel="stylesheet" href="css/style.css?v=<?= @filemtime(__DIR__ . '/css/style.css') ?: time() ?>">
 </head>
 <body>
@@ -16,7 +16,7 @@
     <!-- ===== ヒーロー ===== -->
     <section class="hero">
       <div class="hero-icon">💎</div>
-      <h1>Cultivate Premium</h1>
+      <h1>𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮 Premium</h1>
       <p>アナリティクスなどのプレミアム機能を、あなたのサーバーで。</p>
       <p class="hero-note">
         契約は Discord の <code>/プレミアム管理</code> から行います。

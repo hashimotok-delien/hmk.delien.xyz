@@ -27,7 +27,7 @@
 })();
 </script>
 <title>けい Portfolio</title>
-<meta name="description" content="けい（hashimotok）のポートフォリオ。Discord Bot「Cultivate」「RoyalGuide」、予定管理システム「DeLien Calendar」、Windows向けオーディオミキサー「PulseWeaver」などの制作物と、Web・Bot・デスクトップアプリ開発のスキルを紹介します。">
+<meta name="description" content="けい（hashimotok）のポートフォリオ。Discord Bot「𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮」「RoyalGuide」、予定管理システム「DeLien Calendar」、Windows向けオーディオミキサー「PulseWeaver」などの制作物と、Web・Bot・デスクトップアプリ開発のスキルを紹介します。">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="けい Portfolio">
 <meta property="og:title" content="けい Portfolio">
@@ -716,7 +716,7 @@ $devYears = (new DateTime('2018-10-01'))->diff(new DateTime())->y;
   <div class="service-grid">
 
     <article class="service main">
-      <h3><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c8 1 16-4 16-16-8 0-16 4-16 12"/><path d="M4 20c0-4 2-8 6-10"/></svg>Cultivate</h3>
+      <h3><svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20c8 1 16-4 16-16-8 0-16 4-16 12"/><path d="M4 20c0-4 2-8 6-10"/></svg>𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮</h3>
       <p class="lead">これ1つで“運営が回る”界隈サーバーを構築。運営・VC・ユーザー管理の作業を、ボタン操作と自動化でまとめて引き受ける Discord Bot。</p>
       <ul class="points">
         <li>運営パネル・設定・吊下げメッセージ</li>
@@ -834,7 +834,7 @@ $devYears = (new DateTime('2018-10-01'))->diff(new DateTime())->y;
     <li><span class="when">2021.07</span><span class="what">PHP 学習 / YouTube チャンネル登録者確認ツール作成</span></li>
     <li><span class="when">2021.08</span><span class="what">Web サイト制作（現在は閉鎖 / PHP）</span></li>
     <li><span class="when">2021.10</span><span class="what">テキストエディタ開発（Python）</span></li>
-    <li><span class="when">2025.07</span><span class="what">Cultivate 開発開始</span></li>
+    <li><span class="when">2025.07</span><span class="what">𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮 開発開始</span></li>
     <li><span class="when">2026.04</span><span class="what">ポートフォリオ 公開</span></li>
     <li><span class="when">2026.10</span><span class="what">PulseWeaver 公開</span></li>
   </ol>
@@ -884,9 +884,9 @@ $devYears = (new DateTime('2018-10-01'))->diff(new DateTime())->y;
 <!-- CTA -->
 <section class="wrap">
   <div class="cta">
-    <h2>Cultivateを体験しよう</h2>
+    <h2>𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮を体験しよう</h2>
     <p>運営・VC・ユーザー管理の作業を、ボタン操作と自動化でまとめて引き受ける Discord Bot。まずはサーバーに招待して、その手軽さを体感してください。</p>
-    <a class="btn btn-solid" href="./cultivate/">Cultivateを見る</a>
+    <a class="btn btn-solid" href="./cultivate/">𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮を見る</a>
   </div>
 </section>
 

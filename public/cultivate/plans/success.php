@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ご契約ありがとうございます - Cultivate Premium</title>
-  <meta name="description" content="Cultivate Premium のお申し込みが完了しました。プランの反映方法をご案内します。">
+  <title>ご契約ありがとうございます - 𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮 Premium</title>
+  <meta name="description" content="𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮 Premium のお申し込みが完了しました。プランの反映方法をご案内します。">
   <meta name="robots" content="noindex">
   <link rel="stylesheet" href="css/style.css?v=<?= @filemtime(__DIR__ . '/css/style.css') ?: time() ?>">
 </head>
@@ -17,7 +17,7 @@
     <section class="result-hero">
       <div class="result-icon">🎉</div>
       <h1>ご契約ありがとうございます！</h1>
-      <p>Cultivate Premium へのご契約が完了しました。</p>
+      <p>𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮 Premium へのご契約が完了しました。</p>
       <p>
         契約情報は <strong>5分ごとに自動同期</strong> されます。
         すぐに利用したい場合は、Discord の <code>/プレミアム管理</code>

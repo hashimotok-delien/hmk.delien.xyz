@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Cultivate | けい🤖</title>
-<meta name="description" content="Cultivate — Discord サーバー運営を自動化する多機能Bot。役職パネル、VC管理、プロフィール保存、自動リアクションなどで運営を効率化します。">
+<title>𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮 | けい🤖</title>
+<meta name="description" content="𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮 — Discord サーバー運営を自動化する多機能Bot。役職パネル、VC管理、プロフィール保存、自動リアクションなどで運営を効率化します。">
 
 
 
@@ -407,7 +407,7 @@ main{
 <div id="progress-bar"></div>
 
 <header>
-  <img src="./assets/img/cultivate_icon_210.webp" alt="Cultivate のアイコン">
+  <img src="./assets/img/cultivate_icon_210.webp" alt="𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮 のアイコン">
   <h1>𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮</h1>
   <div class="tagline">これ1つで“運営が回る”界隈サーバーを構築</div>
   <div class="benefit">運営作業の大部分を自動化し、誰でも回せるサーバーへ</div>
@@ -474,13 +474,13 @@ main{
             <div class="shot-msg">
               <div class="shot-avatar">⚙️</div>
               <div class="shot-main">
-                <div class="shot-head"><b>Cultivate</b><span class="shot-bot">BOT</span><span class="shot-time">今日 20:00</span></div>
+                <div class="shot-head"><b>𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮</b><span class="shot-bot">BOT</span><span class="shot-time">今日 20:00</span></div>
                 <div class="shot-embed">
                   <div class="t">どの設定を変更しますか？</div>
                   <div class="f"><div class="fname">コマンド設定</div><div class="fval">⌨️接頭辞変更(デフォルト<span class="shot-code">!?</span>)</div></div>
                   <div class="f"><div class="fname">VC設定</div><div class="fval">🤖Bot接続時自動人数調整</div></div>
                   <div class="f"><div class="fname">プロフィール設定</div><div class="fval">👤プロフィールv1設定</div></div>
-                  <div class="foot">Cultivate</div>
+                  <div class="foot">𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮</div>
                 </div>
                 <div class="shot-btns">
                   <span class="shot-btn green">⌨️</span>
@@ -518,7 +518,7 @@ main{
             <div class="shot-msg">
               <div class="shot-avatar">🔒</div>
               <div class="shot-main">
-                <div class="shot-head"><b>Cultivate</b><span class="shot-bot">BOT</span><span class="shot-time">今日 20:01</span></div>
+                <div class="shot-head"><b>𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮</b><span class="shot-bot">BOT</span><span class="shot-time">今日 20:01</span></div>
                 <div class="shot-embed">
                   <div class="t">裏2shot 作成パネル</div>
                   <div class="d">[作成]ボタンを押下すると裏2shotが作成できます。</div>
@@ -556,7 +556,7 @@ main{
             <div class="shot-msg">
               <div class="shot-avatar">✅</div>
               <div class="shot-main">
-                <div class="shot-head"><b>Cultivate</b><span class="shot-bot">BOT</span><span class="shot-time">今日 20:02</span></div>
+                <div class="shot-head"><b>𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮</b><span class="shot-bot">BOT</span><span class="shot-time">今日 20:02</span></div>
                 <div class="shot-embed">
                   <div class="t">✅ 裏2shot作成完了</div>
                   <div class="d">裏2shotを作成しました。<br>🔊 2shot-ゆうた<br><br>このVCは <strong>30秒以内に入室しないと自動削除</strong> されます。</div>
@@ -592,7 +592,7 @@ main{
             <div class="shot-msg">
               <div class="shot-avatar">🔔</div>
               <div class="shot-main">
-                <div class="shot-head"><b>Cultivate</b><span class="shot-bot">BOT</span><span class="shot-time">今日 20:03</span></div>
+                <div class="shot-head"><b>𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮</b><span class="shot-bot">BOT</span><span class="shot-time">今日 20:03</span></div>
                 <div class="shot-btns"><span class="shot-btn green">ノック</span></div>
               </div>
             </div>
@@ -625,7 +625,7 @@ main{
             <div class="shot-msg">
               <div class="shot-avatar">💤</div>
               <div class="shot-main">
-                <div class="shot-head"><b>Cultivate</b><span class="shot-bot">BOT</span><span class="shot-time">今日 20:10</span></div>
+                <div class="shot-head"><b>𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮</b><span class="shot-bot">BOT</span><span class="shot-time">今日 20:10</span></div>
                 <div class="shot-embed">
                   <div class="t">💤 寝落ち送り設定 (1/2)</div>
                   <div class="f"><div class="fname">📛 プリセット名</div><div class="fval"><span class="shot-code">メイン用</span></div></div>
@@ -668,7 +668,7 @@ main{
             <div class="shot-msg">
               <div class="shot-avatar">🔊</div>
               <div class="shot-main">
-                <div class="shot-head"><b>Cultivate</b><span class="shot-bot">BOT</span><span class="shot-time">今日 20:15</span></div>
+                <div class="shot-head"><b>𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮</b><span class="shot-bot">BOT</span><span class="shot-time">今日 20:15</span></div>
                 <div class="shot-embed">
                   <div class="t">🔊 VCメインプロフ</div>
                   <div class="f"><div class="fname">📛 設定名</div><div class="fval"><span class="shot-code">VCメインプロフ</span></div></div>
@@ -710,7 +710,7 @@ main{
             <div class="shot-msg">
               <div class="shot-avatar">💌</div>
               <div class="shot-main">
-                <div class="shot-head"><b>Cultivate</b><span class="shot-bot">BOT</span><span class="shot-time">今日 20:20</span></div>
+                <div class="shot-head"><b>𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮</b><span class="shot-bot">BOT</span><span class="shot-time">今日 20:20</span></div>
                 <div class="shot-embed">
                   <div class="t">DM便</div>
                   <div class="d"><strong>ほげほげ</strong><br><span style="color:#00a8fc;">プロフィールはコチラ</span></div>
@@ -746,7 +746,7 @@ main{
             <div class="shot-msg">
               <div class="shot-avatar">⏰</div>
               <div class="shot-main">
-                <div class="shot-head"><b>Cultivate</b><span class="shot-bot">BOT</span><span class="shot-time">今日 20:25</span></div>
+                <div class="shot-head"><b>𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮</b><span class="shot-bot">BOT</span><span class="shot-time">今日 20:25</span></div>
                 <div class="shot-embed">
                   <div class="t">⏰ 定期告知</div>
                   <div class="f"><div class="fname">📌 送信先チャンネル</div><div class="fval">#general</div></div>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>利用規約 - Cultivate</title>
-  <meta name="description" content="Discord Bot「Cultivate」の利用規約です。本Botのご利用にあたっての条件を定めています。">
+  <title>利用規約 - 𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮</title>
+  <meta name="description" content="Discord Bot「𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮」の利用規約です。本Botのご利用にあたっての条件を定めています。">
   <!-- テーマはプランページと共通のスタイルを流用 -->
   <link rel="stylesheet" href="plans/css/style.css?v=<?= @filemtime(__DIR__ . '/plans/css/style.css') ?: time() ?>">
   <style>
@@ -104,9 +104,9 @@
       <h1>利用規約</h1>
       <p class="legal-meta">制定日：2026年10月12日／最終改定日：2026年10月12日</p>
       <p>
-        本利用規約（以下「本規約」といいます）は、Cultivate
+        本利用規約（以下「本規約」といいます）は、𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮
         運営（以下「運営」といいます）が提供する Discord Bot
-        「Cultivate」（以下「本Bot」といいます）および本Botに付随する
+        「𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮」（以下「本Bot」といいます）および本Botに付随する
         ウェブサイト・サービス（以下、本Botとあわせて「本サービス」と
         いいます）の利用条件を定めるものです。
       </p>
@@ -156,7 +156,7 @@
         <h2>第2条（定義）</h2>
         <p>本規約において使用する用語の定義は、次のとおりとします。</p>
         <ul>
-          <li>「本Bot」とは、運営が提供する Discord Bot「Cultivate」を
+          <li>「本Bot」とは、運営が提供する Discord Bot「𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮」を
             いいます。</li>
           <li>「利用者」とは、本サービスを利用するすべての者をいいます。</li>
           <li>「サーバー」とは、利用者が本Botを導入した Discord の
@@ -385,7 +385,7 @@
         </p>
         <div class="alert alert-info">
           <p>
-            💬 <a href="https://discord.gg/AmMkFhhD2D" target="_blank" rel="noopener">Cultivate サポートサーバー</a>
+            💬 <a href="https://discord.gg/AmMkFhhD2D" target="_blank" rel="noopener">𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮 サポートサーバー</a>
             ／ 運営：<a href="https://hmk.delien.xyz/">けい</a>
           </p>
         </div>

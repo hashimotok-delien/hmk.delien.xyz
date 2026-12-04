@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>プライバシーポリシー - Cultivate</title>
-  <meta name="description" content="Discord Bot「Cultivate」のプライバシーポリシーです。取得する情報・利用目的・第三者提供について定めています。">
+  <title>プライバシーポリシー - 𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮</title>
+  <meta name="description" content="Discord Bot「𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮」のプライバシーポリシーです。取得する情報・利用目的・第三者提供について定めています。">
   <!-- テーマはプランページと共通のスタイルを流用 -->
   <link rel="stylesheet" href="plans/css/style.css?v=<?= @filemtime(__DIR__ . '/plans/css/style.css') ?: time() ?>">
   <style>
@@ -105,8 +105,8 @@
       <p class="legal-meta">制定日：2026年10月13日／最終改定日：2026年10月13日</p>
       <p>
         本プライバシーポリシー（以下「本ポリシー」といいます）は、
-        Cultivate 運営（以下「運営」といいます）が提供する Discord Bot
-        「Cultivate」（以下「本Bot」といいます）および本Botに付随する
+        𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮 運営（以下「運営」といいます）が提供する Discord Bot
+        「𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮」（以下「本Bot」といいます）および本Botに付随する
         ウェブサイト・サービス（以下、本Botとあわせて「本サービス」と
         いいます）における、利用者に関する情報の取扱いを定めるものです。
       </p>
@@ -362,7 +362,7 @@
         </p>
         <div class="alert alert-info">
           <p>
-            💬 <a href="https://discord.gg/AmMkFhhD2D" target="_blank" rel="noopener">Cultivate サポートサーバー</a>
+            💬 <a href="https://discord.gg/AmMkFhhD2D" target="_blank" rel="noopener">𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮 サポートサーバー</a>
             ／ 運営：<a href="https://hmk.delien.xyz/">けい</a>
           </p>
         </div>
