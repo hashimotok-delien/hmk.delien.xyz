@@ -44,6 +44,617 @@
       </div>
 
       <!-- ========================================================= -->
+      <!-- v1.10.3 — スティッキー連投セーフガード・ランクボーナス設定基盤・カラーピッカー対応 -->
+      <!-- ========================================================= -->
+
+      <div class="update-version">
+        <div class="version-badge">v1.10.3</div>
+        <p class="version-date">2026年12月</p>
+      </div>
+
+      <div class="update-card" data-tags="feature">
+        <div class="update-icon">🧷</div>
+        <div class="update-body">
+          <div class="update-title">
+            スティッキー：連投時の一時的なレート制限セーフガードを追加
+            <span class="update-date">2026/12/24</span>
+            <span class="tag tag-feature">新機能</span>
+          </div>
+          <ul>
+            <li>
+              5秒間に5件以上の投稿を検知すると、
+              サーバー単位でセーフガードを有効にします
+            </li>
+            <li>
+              セーフガード中はスティッキー更新を最低10秒間隔に制限します
+            </li>
+            <li>
+              投稿が収まって10秒経過すると自動で解除され、
+              元の投稿回数・秒数設定へ復帰します
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="feature rank">
+        <div class="update-icon">🏆</div>
+        <div class="update-body">
+          <div class="update-title">
+            ランクシステム：ボーナス設定の複数設定基盤を追加
+            <span class="update-date">2026/12/24</span>
+            <span class="tag tag-feature">新機能</span>
+          </div>
+          <ul>
+            <li>
+              これまでのボーナス設定は「チャット・加算式」の設定1件として
+              自動的に引き継がれます
+            </li>
+            <li>
+              設定ごとに種別・方式・倍率・対象カテゴリー／チャンネル
+              （ホワイトリスト・ブラックリスト）を保存できる形式に整理しました
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="bug profile">
+        <div class="update-icon">🖼️</div>
+        <div class="update-body">
+          <div class="update-title">
+            プロフィール v2：VCインチャにプロフが表示されない人がいる問題を修正
+            <span class="update-date">2026/12/24</span>
+            <span class="tag tag-bug">バグ修正</span>
+          </div>
+          <ul>
+            <li>
+              VCインチャ設定が複数あるとき、別のVC向けの設定が先に選ばれてしまい、
+              VCインチャにプロフが表示されない人がいる問題を修正しました
+            </li>
+            <li>
+              「プロフなしメッセージ」がONの設定があると、
+              実際のプロフを持つ設定より先にそちらが使われてしまう問題を
+              修正しました
+            </li>
+            <li>
+              プロフィール設定の「🗳️ 全読み込み」は、保存済みのメッセージを
+              スキップして新しいメッセージだけを保存するようにしました
+              （保存件数も表示されます）
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="feature">
+        <div class="update-icon">🎨</div>
+        <div class="update-body">
+          <div class="update-title">
+            色の設定をカラーピッカーから選べるように変更
+            <span class="update-date">2026/12/24</span>
+            <span class="tag tag-feature">機能改善</span>
+          </div>
+          <ul>
+            <li>
+              カラーコードを手入力していた色設定を、
+              カラーピッカーから色を選ぶ形式に変更しました
+            </li>
+            <li>
+              対象: スティッキー・定期メッセージ・プロフィール審査・
+              プロフィール v2・ランクカード／ランクパネル／高度ランキング・
+              秘密便・交流スタンプラリー・募集・ロール確認・
+              DMフレンド認証・入場審査・裏2shot
+            </li>
+            <li>
+              これまで設定した色はそのまま引き継がれます
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- v1.10.2 — 交流スタンプラリーの一括設定・VC計測の修正 -->
+      <!-- ========================================================= -->
+
+      <div class="update-version">
+        <div class="version-badge">v1.10.2</div>
+        <p class="version-date">2026年12月</p>
+      </div>
+
+      <div class="update-card" data-tags="feature">
+        <div class="update-icon">🔢</div>
+        <div class="update-body">
+          <div class="update-title">
+            交流スタンプラリー：スタンプ座標の「🔢 一括設定」
+            <span class="update-date">2026/12/11</span>
+            <span class="tag tag-feature">新機能</span>
+          </div>
+          <ul>
+            <li>
+              スタンプ座標設定画面に「🔢 一括設定」を追加
+            </li>
+            <li>
+              拡大率・縦個数・横個数・縦px・横pxをまとめて入力すると、
+              左上から右へ順に並べたグリッド座標を自動生成します
+            </li>
+            <li>
+              生成した座標を各ロールグループへ順番に割り当てます
+              （縦個数を超えるグループは続けて下の行へ）
+            </li>
+            <li>
+              設定後はプレビューが自動で更新されます
+              （保存は今までどおり保存ボタンから）
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="feature">
+        <div class="update-icon">🏷️</div>
+        <div class="update-body">
+          <div class="update-title">
+            交流スタンプラリー：VCに居続けている間も再判定するように変更
+            <span class="update-date">2026/12/11</span>
+            <span class="tag tag-feature">機能改善</span>
+          </div>
+          <ul>
+            <li>
+              入室時に1回だけ判定していたのを、在室中は5秒間隔で継続判定します
+            </li>
+            <li>
+              未取得グループごとに同席時間を計測し、条件を満たした時点で
+              グループ単位で付与します
+            </li>
+            <li>
+              自分と同じスタンプグループ（同MBTIなど）の相手も交流相手として
+              カウントします（自分自身のみ除外）
+            </li>
+            <li>
+              Bot再起動時、既存VCに居るメンバーの計測を自動で再開します
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="feature">
+        <div class="update-icon">🏷️</div>
+        <div class="update-body">
+          <div class="update-title">
+            交流スタンプラリー：スタンプの進捗表示をバー付きに変更
+            <span class="update-date">2026/12/11</span>
+            <span class="tag tag-feature">機能改善</span>
+          </div>
+          <ul>
+            <li>
+              「現在 3 / 16  達成率 18.8%」の下に、
+              達成度に応じたバーを表示します
+            </li>
+            <li>
+              0%はすべて <code>░</code>、100%はすべて <code>█</code>（24文字）で、
+              左から少しずつ埋まります
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="bug">
+        <div class="update-icon">🖼️</div>
+        <div class="update-body">
+          <div class="update-title">
+            投稿者設定・交流スタンプラリー：画像が表示されない問題を修正
+            <span class="update-date">2026/12/11</span>
+            <span class="tag tag-bug">バグ修正</span>
+          </div>
+          <ul>
+            <li>
+              画像URLと保存先メッセージIDを保存し、表示時にメッセージIDから
+              添付URLを取得し直すようにしました
+            </li>
+            <li>
+              添付URLの署名が失効しても、メッセージが残っていれば
+              画像を表示できます
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="bug rank">
+        <div class="update-icon">🏆</div>
+        <div class="update-body">
+          <div class="update-title">
+            ランク：VC計測まわりの不具合を修正
+            <span class="update-date">2026/12/11</span>
+            <span class="tag tag-bug">バグ修正</span>
+          </div>
+          <ul>
+            <li>
+              時間計測モードで、猶予切れ後の復帰時に経過分を加算せず
+              猶予分だけを差し引いていたため、VC経験値が過剰に減る問題を
+              修正しました
+            </li>
+            <li>
+              通常VC XPモードで、5分周期の加算と退出時の精算が同じ区間を
+              二重付与し得る競合を修正しました
+            </li>
+            <li>
+              時間計測モードで、VCのロール要件（同席者・本人ロール）が
+              判定されていなかった問題を修正しました
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="bug rank">
+        <div class="update-icon">🏆</div>
+        <div class="update-body">
+          <div class="update-title">
+            ランク：VCの計測時間が実際より極端に多く表示される問題を修正
+            <span class="update-date">2026/12/11</span>
+            <span class="tag tag-bug">バグ修正</span>
+          </div>
+          <ul>
+            <li>
+              時間計測を ON にしたときに、以前のVC経験値が「時間」として
+              表示されてしまう問題を修正しました（切替時は0から計測します）
+            </li>
+            <li>
+              再起動や処理の重なりで、同じ時間が二重に加算されることがある
+              問題を修正しました
+            </li>
+            <li>
+              すでに大きく表示されている記録は、高度ランキング設定の
+              「🗑️ VC計測時間を全リセット」で0からやり直せます
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="bug">
+        <div class="update-icon">🏷️</div>
+        <div class="update-body">
+          <div class="update-title">
+            交流スタンプラリー：スタンプが貯まらないことがある問題を修正
+            <span class="update-date">2026/12/11</span>
+            <span class="tag tag-bug">バグ修正</span>
+          </div>
+          <ul>
+            <li>
+              ミュート・デフ・カメラ・配信の切り替えで計測がリセットされない
+              ようになりました
+            </li>
+            <li>
+              「VC退出時に経過時間をリセットする」を OFF にすると、
+              離席中は加算せず、同じVCに戻れば続きから計測します
+            </li>
+            <li>
+              対象カテゴリ・対象VCは、どちらかに一致すれば対象になります
+            </li>
+            <li>
+              設定を保存する前に変更が反映されてしまう問題を修正
+            </li>
+            <li>
+              設定を削除した後にスタンプが付与される問題を修正
+            </li>
+            <li>
+              新規設定の作成をキャンセルしたときに空の設定が残る問題を修正
+            </li>
+            <li>
+              スタンプの達成率が 100% を超えて表示されることがある問題を修正
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="bug">
+        <div class="update-icon">🏷️</div>
+        <div class="update-body">
+          <div class="update-title">
+            交流スタンプラリー：スタンプが付与されないことがある問題を修正
+            <span class="update-date">2026/12/11</span>
+            <span class="tag tag-bug">バグ修正</span>
+          </div>
+          <ul>
+            <li>
+              交流時間を0分に設定するとスタンプが付与されない問題を修正しました
+            </li>
+            <li>
+              同じVCを対象とする複数プリセットがすべて計測されるようにしました
+            </li>
+            <li>
+              設定を保存・新規作成した時点で、
+              既にVCに居るメンバーの計測を開始します
+            </li>
+            <li>
+              ステージチャンネルも計測・起動時復元の対象に追加しました
+            </li>
+            <li>
+              同席時間を実際の経過時間で加算するようにしました
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="bug">
+        <div class="update-icon">🏷️</div>
+        <div class="update-body">
+          <div class="update-title">
+            交流スタンプラリー：設定変更や再読み込みまわりの不具合を修正
+            <span class="update-date">2026/12/11</span>
+            <span class="tag tag-bug">バグ修正</span>
+          </div>
+          <ul>
+            <li>
+              設定（交流時間・退出時リセット）を変更しても、
+              VCに居続けているメンバーの計測に反映されない問題を修正しました
+            </li>
+            <li>
+              「取得済みグループは再計測しない」設定が効かない問題を修正しました
+            </li>
+            <li>
+              ロールグループ未設定でも空の計測タスクが残る問題を修正しました
+            </li>
+            <li>
+              Cogリロード時に旧計測タスクが残り、
+              二重計測し得る問題を修正しました
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
+      <!-- v1.10.1 — メンバーログ・VC時間計測・高度ランキング・交流スタンプラリー強化 -->
+      <!-- ========================================================= -->
+
+      <div class="update-version">
+        <div class="version-badge">v1.10.1</div>
+        <p class="version-date">2026年12月</p>
+      </div>
+
+      <div class="update-card" data-tags="feature">
+        <div class="update-icon">🏷️</div>
+        <div class="update-body">
+          <div class="update-title">
+            交流スタンプラリー：ミュート等で計測を止めるか選べるようになりました
+            <span class="update-date">2026/12/11</span>
+            <span class="tag tag-feature">新機能</span>
+          </div>
+          <ul>
+            <li>
+              「ミュート中」「スピーカーミュート中」「配信中」を
+              個別に ON/OFF できます
+            </li>
+            <li>
+              ON の間は時間が加算されず、解除すると続きから計測します
+              （既定はすべて OFF）
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="feature">
+        <div class="update-icon">🔍</div>
+        <div class="update-body">
+          <div class="update-title">
+            交流スタンプラリー：パネルに「🔍交流相手検索」ボタンを追加
+            <span class="update-date">2026/12/11</span>
+            <span class="tag tag-feature">新機能</span>
+          </div>
+          <ul>
+            <li>
+              押すとスタンプの確認に加えて、グループごとの交流相手が表示されます
+            </li>
+            <li>
+              獲得済みは相手のメンションとプロフへのリンク、
+              未獲得は「未獲得」と表示されます
+            </li>
+            <li>
+              結果は押した人にだけ表示されます
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="feature info">
+        <div class="update-icon">🗂</div>
+        <div class="update-body">
+          <div class="update-title">
+            メンバーログ：サーバー間の参加履歴ログと自動ロール付与
+            <span class="update-date">2026/12/11</span>
+            <span class="tag tag-feature">新機能</span>
+          </div>
+          <ul>
+            <li>
+              指定ロールを一定期間保持したメンバーを記録できます
+              （連続／累積）
+            </li>
+            <li>
+              記録元で発行したトークンを連携先サーバーで登録すると、
+              条件を達成したメンバーへ自動でロールを付与します
+            </li>
+            <li>
+              <code>/メンバーログ設定</code> から、記録元リスト・連携先リンク・
+              記録一覧／検索・除外管理・CSV出力・公開パネル・ログ設定を
+              管理できます
+            </li>
+            <li>
+              退出済みメンバーも ID／名前で検索して、
+              記録の削除や除外ができます
+            </li>
+            <li>
+              記録・付与・除外などの操作はログチャンネルへ
+              取消ボタン付きで通知します
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="feature rank">
+        <div class="update-icon">⏱️</div>
+        <div class="update-body">
+          <div class="update-title">
+            ランクシステム：VC会議時間の計測（時間計測モード）
+            <span class="update-date">2026/12/11</span>
+            <span class="tag tag-feature">新機能</span>
+          </div>
+          <ul>
+            <li>
+              ランク設定に「⏱️ 時間計測(VC)」を追加。
+              VCにいた時間をそのまま記録できます
+            </li>
+            <li>
+              1レベルに必要な時間（既定：1時間）／計測を始めるまでの
+              継続時間（既定：3分）／再開の猶予（既定：60秒）
+            </li>
+            <li>
+              「ミュート」「スピーカーミュート」「配信」を
+              一時停止の条件にするか、それぞれ選べます
+            </li>
+            <li>
+              チャット・インチャットは今までどおり成長テンプレートを使用
+              （VCだけ時間制）
+            </li>
+            <li>
+              VCは時間で表示されます（例：<code>3時間42分</code>）。
+              時間が0ならLv0、1時間でLv1のイメージ
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="feature rank">
+        <div class="update-icon">🏆</div>
+        <div class="update-body">
+          <div class="update-title">
+            ランクシステム：高度ランキング設定
+            <span class="update-date">2026/12/11</span>
+            <span class="tag tag-feature">新機能</span>
+          </div>
+          <ul>
+            <li>
+              <strong>個人ランキングパネル</strong>：投稿先チャンネル・タイトル・色を設定、
+              上位10位まで表示、「🔎 自分の順位を確認」ボタンつき
+            </li>
+            <li>
+              <strong>グループ設定</strong>：最大10グループをページ送りで追加・編集・削除
+              （グループ名／対象ロール最大25件／タイトル／色／表示順）
+            </li>
+            <li>
+              <strong>グループパネル</strong>：全グループを1つのメッセージにまとめて表示
+              （グループごとに上位3位まで）
+            </li>
+            <li>
+              <strong>グループ平均ランキングパネル</strong>：
+              グループごとの平均時間で順位を表示（表示ON/OFF・タイトル・色を設定）
+            </li>
+            <li>
+              ランキングの名前は、プロフィール機能がある場合は
+              プロフィールへのリンクになります
+            </li>
+            <li>
+              パネルは30分ごとに自動更新（未投稿なら初回に投稿）、
+              下に最終更新日時を表示
+            </li>
+            <li>
+              記録が0の人は表示せず、全員が0の間は「⏳ 集計中」と表示します
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="feature">
+        <div class="update-icon">🏷️</div>
+        <div class="update-body">
+          <div class="update-title">
+            交流スタンプラリー：獲得ログとパネルの安定化
+            <span class="update-date">2026/12/11</span>
+            <span class="tag tag-feature">新機能</span>
+          </div>
+          <ul>
+            <li>
+              スタンプが押されたタイミングで、設定したログチャンネルへ
+              獲得ログを送信します
+            </li>
+            <li>
+              設定画面に「📋 獲得ログ」ボタンを追加（チャンネル指定／解除）
+            </li>
+            <li>
+              同時に複数のスタンプを獲得した場合は1通にまとめて通知し、
+              交流相手と達成数もあわせて表示します
+            </li>
+            <li>
+              パネル設置チャンネルに投稿が集中しても、
+              パネルが二重投稿・消失しないよう改善しました
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="feature">
+        <div class="update-icon">🏷️</div>
+        <div class="update-body">
+          <div class="update-title">
+            交流スタンプラリー：スタンプ表示とユーザー操作
+            <span class="update-date">2026/12/11</span>
+            <span class="tag tag-feature">新機能</span>
+          </div>
+          <ul>
+            <li>
+              パネルのスタンプ表示を見直し、見出しを「○○さんのスタンプ」に変更、
+              進捗は「現在: 3 / 16 (18.8%)」の形式で表示します
+            </li>
+            <li>
+              設定一覧に「👤 ユーザー操作」ボタンを追加（管理者限定）。
+              「確認 / 追加 / 削除 / リセット」が使えます
+            </li>
+            <li>
+              全スタンプ達成時に、ログチャンネルと本人のDMへ
+              コンプリート通知を送信します
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="feature">
+        <div class="update-icon">🧩</div>
+        <div class="update-body">
+          <div class="update-title">
+            交流スタンプラリー：計測条件のON/OFF
+            <span class="update-date">2026/12/11</span>
+            <span class="tag tag-feature">新機能</span>
+          </div>
+          <ul>
+            <li>
+              設定画面に「🧩 詳細条件」ボタンを追加
+            </li>
+            <li>
+              BOTアカウントを計測対象外にする（既定ON）／
+              AFKチャンネルでは計測しない（既定ON）／
+              取得済みグループは再計測しない（既定ON）／
+              VC退出時に経過時間をリセットする（既定ON）
+            </li>
+            <li>
+              「退出時リセット」をOFFにすると、退出しても経過時間を保持します
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="bug">
+        <div class="update-icon">🧩</div>
+        <div class="update-body">
+          <div class="update-title">
+            バックグラウンド処理の安定性向上
+            <span class="update-date">2026/12/11</span>
+            <span class="tag tag-bug">バグ修正</span>
+          </div>
+          <ul>
+            <li>
+              プロフィール・審査・アナリティクス連携などのバックグラウンド処理が
+              意図せず中断したり、エラーを取りこぼしたりしないよう改善しました
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
       <!-- v1.10.0 — ひみつ便 -->
       <!-- ========================================================= -->
 

@@ -481,6 +481,14 @@
         <div class="cmd-meta"><span class="tag tag-admin">管理者専用</span></div>
       </div>
 
+      <h3>🗂 メンバーログ</h3>
+
+      <div class="command-block">
+        <div class="cmd-name">/メンバーログ設定</div>
+        <div class="cmd-desc">メンバーログ（対象ロールの保持記録・サーバー間の連携付与・公開パネル・ログ設定・CSV出力）を管理します。サーバー連携機能が必要です。</div>
+        <div class="cmd-meta"><span class="tag tag-admin">管理者専用</span></div>
+      </div>
+
       <h2>📋 共通管理コマンド</h2>
 
       <div class="command-block">

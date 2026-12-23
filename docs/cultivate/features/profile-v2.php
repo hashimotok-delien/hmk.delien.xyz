@@ -275,7 +275,7 @@
             <td>Embed色</td>
             <td>
               色参照ロールを優先したうえでの予備色
-              （ロール未所持時）を16進数カラーコードで指定
+              （ロール未所持時）をカラーピッカーで選択
             </td>
             <td><code>#00BFFF</code></td>
           </tr>
@@ -424,6 +424,14 @@
           </tr>
         </tbody>
       </table></div>
+
+      <div class="alert alert-info">
+        <p><strong>💡 ヒント:</strong>
+        VCインチャ設定が複数ある場合、<strong>現在のVCに適用される設定</strong>の
+        中から、プロフィールが見つかった最初の設定が使われます。
+        「プロフなしメッセージ」は、どの対象設定にもプロフィールが
+        見つからない場合にのみ表示されます。</p>
+      </div>
 
       <h3>プロフなしメッセージのカスタマイズ</h3>
       <p>
@@ -626,7 +634,7 @@
         <li><strong>Embedタイトル</strong> — テキスト入力（プレースホルダー使用可）</li>
         <li><strong>Embed説明</strong> — テキスト入力（プレースホルダー使用可）</li>
         <li><strong>色モード</strong> — 固定色と色参照ロールを併用可能（ロール優先）</li>
-        <li><strong>Embed色</strong> — ロール未所持時の固定色コード入力</li>
+        <li><strong>Embed色</strong> — ロール未所持時の固定色をカラーピッカーで選択</li>
         <li><strong>色参照ロール</strong> — 優先して使うロールを選択（未所持時は固定色）</li>
         <li><strong>Embed内容</strong> — 追加テキスト（プレースホルダー使用可）</li>
       </ul>

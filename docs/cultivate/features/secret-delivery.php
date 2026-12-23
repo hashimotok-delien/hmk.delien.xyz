@@ -208,7 +208,7 @@
           <tr>
             <td>embedカラー</td>
             <td><code>fdef56</code></td>
-            <td>カラーコード（<code>#</code>は任意）</td>
+            <td>カラーピッカーで選択</td>
           </tr>
           <tr>
             <td>カラーに使うロール</td>
