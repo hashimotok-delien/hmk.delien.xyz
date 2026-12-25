@@ -66,53 +66,71 @@
     {
       "tab": "設定メニュー",
       "channel": "プロフィール v2 設定",
+      "v2": true,
+      "avatar": "⚙️",
       "embed": {
         "title": "⚙️ プロフィール v2 設定",
         "desc": "設定したい項目を選択してください。",
         "fields": [
-          {"name": "📋 プリセット", "value": "3個"},
-          {"name": "🔊 VCインチャプロフ", "value": "1個（✅1有効）"},
+          {"name": "📋 プリセット管理", "value": "プリセット: 3個"},
+          {"name": "🔊 VCインチャプロフ管理", "value": "1個（✅1有効）"},
           {"name": "🔍 テンプレチェック", "value": "2個（✅1有効）"},
-          {"name": "📦 v1 状態", "value": "📋 1ch / 🔊 無効"}
-        ],
-        "footer": "サーバーID: 123456789012345678"
+          {"name": "🔄 v1から移行", "value": "v1 プロフィール設定を v2 へコピーします。"}
+        ]
       },
       "buttons": [
-        {"label": "📋 プリセット管理", "style": "primary"},
-        {"label": "🔊 VCインチャプロフ管理"},
-        {"label": "🔍 テンプレチェック"},
-        {"label": "🔄 v1から移行", "style": "green"}
+        {"label": "開く", "style": "primary", "title": "プリセット管理を開く"},
+        {"label": "開く", "title": "VCインチャプロフ管理を開く"},
+        {"label": "開く", "title": "テンプレチェックを開く"},
+        {"label": "移行", "style": "green", "title": "v1から移行"}
       ],
-      "caption": "▲ <code>/プロフィールv2設定</code> を実行したときのメニュー。"
+      "caption": "▲ <code>/プロフィールv2設定</code> を実行したときのメニュー。各項目の右側のボタンから開きます。"
+    },
+    {
+      "tab": "プリセット一覧",
+      "channel": "プリセット管理",
+      "v2": true,
+      "avatar": "⚙️",
+      "embed": {
+        "title": "⚙️ メインプロフ",
+        "desc": "ID: 1<br><strong>🔘 状態</strong>: ✅<br><strong>⭐ メイン</strong>: ⭐ メイン<br><strong>📺 チャンネル</strong>: 2個<br><br><small class=\"dc-subtext\">-# 右上の⋯から新規作成/編集/削除/全読み込みが可能です。</small>",
+        "footer": "サーバー: 123456789012345678 | 1/3"
+      },
+      "overflow": [
+        {"label": "新規作成"},
+        {"label": "編集"},
+        {"label": "削除", "danger": true},
+        {"label": "全読み込み"}
+      ],
+      "buttons": [
+        {"label": "⏮️", "disabled": true},
+        {"label": "◀️", "disabled": true},
+        {"label": "1/3"},
+        {"label": "▶️"},
+        {"label": "⏭️"}
+      ],
+      "caption": "▲「📋 プリセット管理」で開く一覧。プリセットは1件ずつページ表示され、右上の <code>⋯</code> から新規作成・編集・削除・全読み込みを操作します。"
     },
     {
       "tab": "プリセット編集",
       "channel": "プリセット編集",
+      "v2": true,
       "embed": {
         "title": "⚙️ メインプロフ",
-        "fields": [
-          {"name": "📛 設定名", "value": "<code>メインプロフ</code>"},
-          {"name": "🔘 状態", "value": "✅ 有効"},
-          {"name": "⭐ メイン設定", "value": "⭐ メイン"},
-          {"name": "📺 対象チャンネル", "value": "2個"},
-          {"name": "🖼️ Embedタイトル", "value": "<code>{usernickname} のプロフ</code>"},
-          {"name": "🎨 色モード", "value": "固定色"}
-        ],
-        "footer": "ID: 1 | サーバー: 123456789012345678"
+        "desc": "ID: 1<br>🔘 状態: ✅ 有効<br>⭐ メイン設定: ⭐ メイン<br>📺 対象チャンネル: 2個<br>🖼️ Embedタイトル: <code>{usernickname} のプロフ</code><br>🎨 色モード: 固定色"
       },
       "buttons": [
-        {"label": "📛 設定名変更"},
-        {"label": "⭐ メイン設定"},
-        {"label": "🔘 有効/無効"},
-        {"label": "📺 チャンネル設定"},
-        {"label": "🎨 カードデザイン"},
-        {"label": "💾 保存", "style": "green"}
+        {"label": "基本設定", "style": "primary"},
+        {"label": "カードデザイン"},
+        {"label": "💾 保存", "style": "green", "disabled": true},
+        {"label": "🔙 戻る"}
       ],
-      "caption": "▲ プリセット管理で「✏️ 編集」を押したときの編集画面。"
+      "caption": "▲ プリセット一覧の右上「⋯」→「編集」で開く編集画面。「基本設定」「カードデザイン」から Modal で編集します。"
     },
     {
       "tab": "VCインチャプロフ編集",
       "channel": "VCインチャプロフ編集",
+      "v2": true,
       "avatar": "🔊",
       "embed": {
         "title": "🔊 VCメインプロフ",
@@ -131,9 +149,12 @@
         {"label": "🔊 許可VC"},
         {"label": "🚫 拒否VC"},
         {"label": "📋 使用プリセット"},
-        {"label": "💾 保存", "style": "green"}
+        {"label": "📭 未登録時表示切替"},
+        {"label": "✉️ 未登録時設定"},
+        {"label": "💾 保存", "style": "green", "disabled": true},
+        {"label": "🔙 戻る"}
       ],
-      "caption": "▲ 「🔊 VCインチャプロフ管理」から開くVCインチャ設定の編集画面。"
+      "caption": "▲ 「🔊 VCインチャプロフ管理」の一覧から右上「⋯」→「編集」で開くVCインチャ設定の編集画面。"
     }
   ]
 }
@@ -149,7 +170,8 @@
         </li>
         <li>
           <strong>プリセットを作成</strong>
-          「📋 プリセット管理」→「➕ 新規作成」から新しいプリセットを作成します。
+          「📋 プリセット管理」→ 右上の「⋯」→「新規作成」から
+          新しいプリセットを作成します。
           名前・対象チャンネル・カードデザインを設定できます。
         </li>
         <li>

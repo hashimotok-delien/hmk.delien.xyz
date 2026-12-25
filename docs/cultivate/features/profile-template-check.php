@@ -74,25 +74,31 @@
     {
       "tab": "設定一覧",
       "channel": "テンプレチェック設定",
+      "v2": true,
+      "avatar": "📋",
       "embed": {
         "title": "📋 自己紹介テンプレ",
-        "desc": "ID: `1`",
-        "fields": [
-          {"name": "🔘 状態", "value": "✅"},
-          {"name": "📋 プロフ設定", "value": "1個"}
-        ],
+        "desc": "ID: 1<br><strong>🔘 状態</strong>: ✅<br><strong>📋 プロフ設定</strong>: 1個<br><br><small class=\"dc-subtext\">-# 右上の⋯から新規作成/編集/削除が可能です。</small>",
         "footer": "サーバー: 123456789012345678 | 1/1"
       },
-      "buttons": [
-        {"label": "➕ 新規作成", "style": "green"},
-        {"label": "✏️ 編集"},
-        {"label": "🗑️ 削除", "style": "danger"}
+      "overflow": [
+        {"label": "新規作成"},
+        {"label": "編集"},
+        {"label": "削除", "danger": true}
       ],
-      "caption": "▲ <code>/プロフィールv2設定</code> →「🔍 テンプレチェック」で開く設定一覧。"
+      "buttons": [
+        {"label": "⏮️", "disabled": true},
+        {"label": "◀️", "disabled": true},
+        {"label": "1/1", "disabled": true},
+        {"label": "▶️", "disabled": true},
+        {"label": "⏭️", "disabled": true}
+      ],
+      "caption": "▲ <code>/プロフィールv2設定</code> →「🔍 テンプレチェック」で開く設定一覧。右上の <code>⋯</code> から新規作成・編集・削除を操作します。"
     },
     {
       "tab": "設定編集（基本設定タブ）",
       "channel": "テンプレチェック設定",
+      "v2": true,
       "embed": {
         "title": "📋 基本設定 - 自己紹介テンプレ",
         "fields": [
