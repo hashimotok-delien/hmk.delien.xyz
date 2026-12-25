@@ -49,6 +49,7 @@
   "ariaLabel": "ウェルカムメッセージ設定のプレビュー",
   "screens": [
     {
+      "v2": true,
       "channel": "ウェルカムメッセージ設定",
       "avatar": "👋",
       "embed": {

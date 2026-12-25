@@ -51,6 +51,7 @@
   "ariaLabel": "ブーストメッセージ設定画面のプレビュー",
   "screens": [
     {
+      "v2": true,
       "channel": "ブーストメッセージ設定",
       "avatar": "🚀",
       "embed": {

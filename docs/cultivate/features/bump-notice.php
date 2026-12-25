@@ -49,6 +49,7 @@
   "ariaLabel": "BUMP通知設定画面のプレビュー",
   "screens": [
     {
+      "v2": true,
       "channel": "BUMP通知設定",
       "avatar": "🔔",
       "embed": {

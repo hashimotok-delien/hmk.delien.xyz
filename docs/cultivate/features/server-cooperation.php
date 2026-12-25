@@ -93,24 +93,28 @@
   "ariaLabel": "サーバー連携設定画面のプレビュー",
   "screens": [
     {
+      "v2": true,
       "channel": "サーバー連携設定",
       "avatar": "🔗",
       "embed": {
-        "title": "🔗 サーバー連携設定",
-        "fields": [
-          {"name": "#1 メイン鯖連携", "value": "<strong>状態</strong>: 🟢 有効<br><strong>連携先</strong>:<br>・メインサーバー (`123456789012345678`)"}
-        ],
+        "title": "🔗 メイン鯖連携",
+        "desc": "ID: 1<br><strong>状態</strong>: 🟢 有効<br><strong>連携先</strong>:<br>・メインサーバー (<code>123456789012345678</code>)<br><small class=\"dc-subtext\">-# 右上の⋯から新規作成/編集/削除/有効・無効が可能です。</small>",
         "footer": "サーバー: 987654321098765432 | 1/1"
       },
-      "buttons": [
-        {"label": "➕ 新規作成", "style": "green"},
-        {"label": "✏️ 編集"},
-        {"label": "🗑️ 削除", "style": "danger"},
-        {"label": "🔘 有効/無効"},
-        {"label": "◀ 前へ"},
-        {"label": "次へ ▶"}
+      "overflow": [
+        {"label": "新規作成"},
+        {"label": "編集"},
+        {"label": "削除", "danger": true},
+        {"label": "有効/無効"}
       ],
-      "caption": "▲ <code>/サーバー連携設定</code> で開く管理パネル。プリセットは1件ずつページ表示されます。<br>新規作成・編集はモーダルで、<strong>プリセット名</strong>と<strong>連携先サーバーID（カンマ区切り）</strong>を入力します。"
+      "buttons": [
+        {"label": "⏮️", "disabled": true},
+        {"label": "◀️", "disabled": true},
+        {"label": "1/1", "disabled": true},
+        {"label": "▶️", "disabled": true},
+        {"label": "⏭️", "disabled": true}
+      ],
+      "caption": "▲ <code>/サーバー連携設定</code> で開く管理パネル。プリセットは1件ずつページ表示され、右上の <code>⋯</code> から新規作成・編集・削除・有効/無効を操作します。<br>新規作成・編集はモーダルで、<strong>プリセット名</strong>と<strong>連携先サーバーID（カンマ区切り）</strong>を入力します。"
     }
   ]
 }
@@ -131,13 +135,15 @@
         </li>
         <li>
           <strong>プリセットを作成</strong>
-          「➕ 新規作成」から<strong>プリセット名</strong>と
+          右上の「⋯」メニューから「新規作成」を選び、
+          <strong>プリセット名</strong>と
           <strong>連携先サーバーID</strong> を入力します
           （複数指定する場合は半角カンマ区切り）
         </li>
         <li>
           <strong>有効化する</strong>
-          「🔘 有効/無効」でプリセットを <strong>🟢 有効</strong> にします
+          右上の「⋯」メニューから「有効/無効」を選び、
+          プリセットを <strong>🟢 有効</strong> にします
           （新規作成時は有効で作成されます）
         </li>
         <li>
@@ -151,34 +157,40 @@
         </li>
       </ol>
 
-      <h2>パネルのボタン</h2>
+      <h2>パネルの操作</h2>
       <div class="table-wrapper"><table>
         <thead>
           <tr>
-            <th>ボタン</th>
+            <th>操作</th>
             <th>説明</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>➕ 新規作成</td>
+            <td>⋯（右上メニュー）</td>
+            <td>
+              新規作成 / 編集 / 削除 / 有効・無効 のメニューを開きます
+            </td>
+          </tr>
+          <tr>
+            <td>新規作成</td>
             <td>プリセット名と連携先サーバーIDを入力して作成します</td>
           </tr>
           <tr>
-            <td>✏️ 編集</td>
+            <td>編集</td>
             <td>表示中のプリセットの名前と連携先サーバーIDを変更します</td>
           </tr>
           <tr>
-            <td>🔘 有効/無効</td>
+            <td>有効/無効</td>
             <td>表示中のプリセットの有効・無効を切り替えます</td>
           </tr>
           <tr>
-            <td>🗑️ 削除</td>
+            <td>削除</td>
             <td>確認のうえ、表示中のプリセットを削除します</td>
           </tr>
           <tr>
-            <td>◀ 前へ / 次へ ▶</td>
-            <td>プリセットのページを移動します</td>
+            <td>⏮️ ◀️ 1/1 ▶️ ⏭️</td>
+            <td>プリセットのページを移動します（複数ページある場合）</td>
           </tr>
         </tbody>
       </table></div>

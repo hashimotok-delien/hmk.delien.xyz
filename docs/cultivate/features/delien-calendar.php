@@ -95,6 +95,7 @@
   "ariaLabel": "でりえんカレンダー設定画面のプレビュー",
   "screens": [
     {
+      "v2": true,
       "tab": "メインパネル",
       "channel": "でりえんカレンダー設定",
       "avatar": "📅",
@@ -115,6 +116,7 @@
       "caption": "▲ <code>/でりえんカレンダー設定</code> のメインパネル。"
     },
     {
+      "v2": true,
       "tab": "カレンダー設定",
       "channel": "通知設定",
       "avatar": "📅",
@@ -133,14 +135,15 @@
       },
       "select": "🔔 通知イベント（カレンダー共通）",
       "buttons": [
+        {"label": "🔄 同期"},
         {"label": "◀ 前へ"},
-        {"label": "次へ ▶"},
+        {"label": "▶ 次へ"},
+        {"label": "↩️ 戻る"},
         {"label": "📢 送信先チャンネル", "style": "primary"},
         {"label": "📝 本文/リマインド", "style": "primary"},
         {"label": "👤 投稿者設定"},
         {"label": "🔔 通知: 有効", "style": "green"},
-        {"label": "🗑️ 設定を削除", "style": "danger"},
-        {"label": "↩️ 戻る"}
+        {"label": "🗑️ 設定を削除", "style": "danger"}
       ],
       "caption": "▲ 「⚙️ カレンダー設定」から開く、カレンダーごとの通知設定。"
     }

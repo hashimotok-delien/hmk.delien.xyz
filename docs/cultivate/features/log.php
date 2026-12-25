@@ -110,6 +110,7 @@
   "ariaLabel": "ログ設定パネルのプレビュー",
   "screens": [
     {
+      "v2": true,
       "tab": "設定パネル",
       "channel": "ログ設定",
       "avatar": "📋",

@@ -1245,6 +1245,7 @@ body::before {
 }
 
 .dc-embed {
+  position: relative;
   padding: 12px 14px;
   border-left: 4px solid #00bfff;
   border-radius: 0 6px 6px 0;
@@ -1264,6 +1265,72 @@ body::before {
   color: #f2f3f5;
   font-size: 0.9rem;
   font-weight: 700;
+}
+
+.dc-embed.has-overflow .dc-embed-title {
+  padding-right: 36px;
+}
+
+.dc-overflow {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  z-index: 2;
+}
+
+.dc-overflow-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 24px;
+  border-radius: 4px;
+  background: #4e5058;
+  color: #fff;
+  font-size: 0.9rem;
+  line-height: 1;
+}
+
+.dc-overflow-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 120px;
+  padding: 4px;
+  border: 1px solid #3f4147;
+  border-radius: 6px;
+  background: #1e1f22;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+}
+
+.dc-overflow-item {
+  padding: 3px 8px;
+  border-radius: 4px;
+  color: #dbdee1;
+  font-size: 0.74rem;
+}
+
+.dc-overflow-item.danger {
+  color: #ff8a8a;
+}
+
+.dc-embed.is-v2 .dc-buttons {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.dc-embed.is-v2 .dc-select {
+  margin-top: 10px;
+}
+
+.dc-subtext {
+  color: #949ba4;
+  font-size: 0.72rem;
 }
 
 .dc-embed-desc {

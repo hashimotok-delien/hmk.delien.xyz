@@ -172,6 +172,7 @@
   "ariaLabel": "自動KICK設定画面のプレビュー",
   "screens": [
     {
+      "v2": true,
       "channel": "自動KICK設定",
       "avatar": "🦵",
       "embed": {

@@ -347,8 +347,10 @@ function renderScreenPreviews() {
       mainColumn.appendChild(head);
 
       const embed = screen.embed || {};
+      const isV2 = Boolean(screen.v2);
       const embedNode = make(
         'div', 'dc-embed' + (embed.color ? ` dc-${embed.color}` : '')
+          + (isV2 ? ' is-v2' : '')
       );
       if (embed.title) {
         embedNode.appendChild(
@@ -375,13 +377,39 @@ function renderScreenPreviews() {
           make('div', 'dc-embed-footer', embed.footer)
         );
       }
+      const overflowItems = Array.isArray(screen.overflow)
+        ? screen.overflow.map(item => (
+          typeof item === 'string' ? { label: item } : item
+        ))
+        : [];
+      if (overflowItems.length) {
+        embedNode.classList.add('has-overflow');
+        const overflow = make('div', 'dc-overflow');
+        overflow.appendChild(
+          make('span', 'dc-overflow-trigger', '⋯')
+        );
+        const menu = make('div', 'dc-overflow-menu');
+        overflowItems.forEach(item => {
+          const entry = make(
+            'div', 'dc-overflow-item', item.label || ''
+          );
+          if (item.danger) entry.classList.add('danger');
+          menu.appendChild(entry);
+        });
+        overflow.appendChild(menu);
+        embedNode.appendChild(overflow);
+      }
       mainColumn.appendChild(embedNode);
 
       if (screen.select) {
         const select = make('div', 'dc-select');
         select.appendChild(make('span', null, screen.select));
         select.appendChild(make('span', 'dc-select-caret', '▾'));
-        mainColumn.appendChild(select);
+        if (isV2) {
+          embedNode.appendChild(select);
+        } else {
+          mainColumn.appendChild(select);
+        }
       }
 
       const buttons = Array.isArray(screen.buttons) ? screen.buttons : [];
@@ -401,7 +429,11 @@ function renderScreenPreviews() {
           }
           row.appendChild(node);
         });
-        mainColumn.appendChild(row);
+        if (isV2) {
+          embedNode.appendChild(row);
+        } else {
+          mainColumn.appendChild(row);
+        }
       }
 
       message.appendChild(mainColumn);

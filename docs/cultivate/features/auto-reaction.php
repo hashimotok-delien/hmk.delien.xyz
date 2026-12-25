@@ -50,6 +50,7 @@
   "ariaLabel": "自動リアクション設定画面のプレビュー",
   "screens": [
     {
+      "v2": true,
       "tab": "設定パネル",
       "channel": "自動リアクション設定",
       "embed": {
