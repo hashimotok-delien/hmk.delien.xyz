@@ -45,6 +45,7 @@
     <a href="<?= $ROOT ?? '.' ?>/features/vc-control"><span class="nav-icon">🎤</span>VC制御</a>
     <a href="<?= $ROOT ?? '.' ?>/features/vc-counter"><span class="nav-icon">📊</span>VCカウンター</a>
     <a href="<?= $ROOT ?? '.' ?>/features/inchat-clean"><span class="nav-icon">🧹</span>インチャ掃除</a>
+    <a href="<?= $ROOT ?? '.' ?>/features/custom-room-panel"><span class="nav-icon">🎛️</span>カスタムルームパネル</a>
 
     <div class="nav-section">ユーザー機能</div>
     <a href="<?= $ROOT ?? '.' ?>/features/profile"><span class="nav-icon">🖼️</span>プロフィール(v1)</a>
