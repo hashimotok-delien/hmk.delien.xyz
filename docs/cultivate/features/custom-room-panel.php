@@ -31,6 +31,54 @@
         <li>他システムコグとの連携（任意）: 寝落ち送り（<code>send_sleep_cog</code>）、プロフィールリンク（<code>profile_v2_cog</code>）</li>
       </ul>
 
+      <h2>設定画面プレビュー</h2>
+      <div class="preview" data-screen-preview>
+        <script type="application/json">
+{
+  "ariaLabel": "カスタムルームパネル設定画面のプレビュー",
+  "screens": [
+    {
+      "v2": true,
+      "tab": "設定一覧",
+      "channel": "カスタムルームパネル設定",
+      "avatar": "🎛️",
+      "embed": {
+        "title": "🎛️ サークル部屋",
+        "desc": "ID: 1<br><strong>ステータス</strong>: ✅ 有効<br><strong>該当カテゴリ</strong>: #サークル<br><strong>非対象VC</strong>: 🔇 運営会議<br><strong>同名カテゴリ有効化</strong>: 🔴<br><strong>追加オプション</strong>: 📛 カスタムチャンネル名, 🚪 ノック部屋<br>ページ: 1/2<br><br><small class=\"dc-subtext\">-# 右上の⋯から新規作成/編集/削除が可能です。</small>",
+        "footer": "サーバー: 123456789012345678"
+      },
+      "overflow": [
+        {"label": "新規作成"},
+        {"label": "編集"},
+        {"label": "削除", "danger": true}
+      ],
+      "buttons": [
+        {"label": "❌ 閉じる", "style": "danger"}
+      ],
+      "caption": "▲ <code>/カスタムルームパネル設定</code> で開く設定一覧。設定は1件ずつページ表示され、右上の <code>⋯</code> から新規作成・編集・削除を操作します。"
+    },
+    {
+      "v2": true,
+      "tab": "設定編集",
+      "channel": "設定編集",
+      "avatar": "🎛️",
+      "embed": {
+        "title": "🎛️ サークル部屋 を編集中",
+        "desc": "✅ 保存済み<br><br><strong>該当カテゴリ</strong>: #サークル<br><strong>非対象VC</strong>: 🔇 運営会議<br><strong>同名カテゴリ有効化</strong>: 🔴<br><strong>追加オプション</strong>:<br>🟢 📛 カスタムチャンネル名<br>🔴 📛 名前変更可能<br>🟢 🚪 ノック部屋"
+      },
+      "select": "🔧 追加オプションを選択（複数可）",
+      "buttons": [
+        {"label": "🎛️ 基本設定"},
+        {"label": "💾 保存", "style": "green", "disabled": true},
+        {"label": "↩️ 戻る"}
+      ],
+      "caption": "▲ 一覧の右上「⋯」→「編集」で開く編集画面。追加オプションを選ぶと、「📋 設定を選択」から各項目の詳細設定を開けます。"
+    }
+  ]
+}
+        </script>
+      </div>
+
       <h2>パネルの投稿</h2>
       <ul>
         <li>指定カテゴリのVCが <strong>0人 → 1人</strong> になったタイミングでパネルを投稿</li>
@@ -151,7 +199,9 @@
         <li>絵文字最大数はSelectの <code>max_values</code> に反映（既定選択数が最大数を超える場合は <code>max_values</code> を既定選択数まで引き上げてエラーを防止）</li>
         <li>絵文字の並びは<strong>🚪を常に先頭</strong>にして結合</li>
         <li>絵文字の順序違いだけ（ベース名同一・先頭絵文字が順不同で同一）の場合は<strong>変更なし</strong>として扱い、名前変更の回数を消費しない</li>
-        <li>画面上の区切り（空白の有無）は元の名前を踏襲</li>
+        <li>絵文字とVC名の間には<strong>空白を入れません</strong>（例: <code>🚪🍎⛔️みんなで会議</code>）</li>
+        <li>ただしチャンネル名入力欄の先頭に空白を入れた場合は、意図した区切りとしてそのまま保持します
+            （例: 入力欄が <code>みんなで会議</code> → <code>🚪🍎⛔️みんなで会議</code>、入力欄が <code>&nbsp;みんなで会議</code> → <code>🚪🍎⛔️ みんなで会議</code>）</li>
       </ul>
 
       <h3>変更の検出と差分表示</h3>
