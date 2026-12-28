@@ -44,6 +44,171 @@
       </div>
 
       <!-- ========================================================= -->
+      <!-- v1.11.0 — 設定パネルをComponent V2に刷新・カスタムルームパネル改善・ランク／プロフィール不具合修正 -->
+      <!-- ========================================================= -->
+
+      <div class="update-version">
+        <div class="version-badge">v1.11.0</div>
+        <p class="version-date">2027年1月</p>
+      </div>
+
+      <div class="update-card" data-tags="feature">
+        <div class="update-icon">🧩</div>
+        <div class="update-body">
+          <div class="update-title">
+            設定パネルをComponent V2に刷新
+            <span class="update-date">2027/01/01</span>
+            <span class="tag tag-feature">新機能</span>
+          </div>
+          <ul>
+            <li>
+              プロフィール v2・基本設定・ブーストメッセージ・ウェルカムメッセージ・
+              BUMP通知・自動リアクション・ログ・自動KICK・メインサーバー退出時キック・
+              画像スポイラー判定・サーバー連携・チャンネル投稿時ロール・プレミアム管理・
+              でりえんカレンダー・カスタムルームパネルの設定画面をComponent V2に変更しました
+            </li>
+            <li>
+              一覧は1ページ1件で表示され、右上の <code>⋯</code> から
+              新規作成・編集・削除などの操作を行えます
+            </li>
+            <li>
+              各一覧パネルに右上メニューの案内文を追加しました
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="feature">
+        <div class="update-icon">🎛️</div>
+        <div class="update-body">
+          <div class="update-title">
+            カスタムルームパネルを追加（新機能）
+            <span class="update-date">2027/01/01</span>
+            <span class="tag tag-feature">新機能</span>
+          </div>
+          <ul>
+            <li>
+              指定カテゴリ内のVCに人が入ると、
+              インチャに操作パネルを自動投稿します
+            </li>
+            <li>
+              チャンネル編集Modalから、チャンネル名・絵文字・
+              人数上限・ビットレートを変更できます
+            </li>
+            <li>
+              ステータス変更は専用ボタン＋専用Modal、
+              カテゴリ移動はパネルのボタンから行えます
+            </li>
+            <li>
+              ノック部屋：在室者を部屋ユーザーとして保存し、
+              未登録者の入室を切断します。
+              ノックボタンは専用の吊り下げメッセージで表示します
+            </li>
+            <li>
+              寝落ち送り機能と連携できます
+            </li>
+            <li>
+              絵文字とVC名の間には空白を入れないようにしました
+              （入力欄の先頭に空白を入れた場合はそのまま保持されます）
+            </li>
+            <li>
+              人数上限の入力欄に現在値を既定値として設定し、
+              絵文字の順序違いのみは変更なしとして扱います
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="feature">
+        <div class="update-icon">🧹</div>
+        <div class="update-body">
+          <div class="update-title">
+            指定チャンネルの投稿自動削除
+            <span class="update-date">2027/01/01</span>
+            <span class="tag tag-feature">新機能</span>
+          </div>
+          <ul>
+            <li>
+              特定チャンネルに投稿されたメッセージを自動で削除します
+            </li>
+            <li>
+              吊り下げ（スティッキー）メッセージのみ削除対象外です
+            </li>
+            <li>
+              ピン留め通知などのシステムメッセージは対象外です
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="bug profile">
+        <div class="update-icon">🖼️</div>
+        <div class="update-body">
+          <div class="update-title">
+            プロフィール v2：表示されない・表示が遅い問題を修正
+            <span class="update-date">2027/01/01</span>
+            <span class="tag tag-bug">バグ修正</span>
+          </div>
+          <ul>
+            <li>
+              DB取得時に有効な設定のチャンネルへ絞り込み、
+              候補ごとのメッセージ取得による逐次確認を廃止しました
+            </li>
+            <li>
+              プロフィール保存時のデータ欠落により、移行後に
+              2件目以降の保存が失敗していた問題を修正しました
+            </li>
+            <li>
+              起動時に一度だけ全サーバーのプロフィールを再読み込みする
+              仕組みを追加しました
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="bug rank">
+        <div class="update-icon">🏆</div>
+        <div class="update-body">
+          <div class="update-title">
+            ランクシステム：XPキャップ・VC計測の不具合を修正
+            <span class="update-date">2027/01/01</span>
+            <span class="tag tag-bug">バグ修正</span>
+          </div>
+          <ul>
+            <li>
+              日次・週次XPキャップを累計XPではなく期間ごとの獲得XPで
+              判定するよう修正しました
+            </li>
+            <li>
+              VC時間計測モードでレベルアップが反映されない問題を修正しました
+            </li>
+            <li>
+              VC計測の再判定・精算処理を見直し、
+              条件を満たさない時間の遡及加算・二重加算を防止しました
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="update-card" data-tags="info">
+        <div class="update-icon">🔔</div>
+        <div class="update-body">
+          <div class="update-title">
+            複数Bot環境で通知が重複しないよう改善
+            <span class="update-date">2027/01/01</span>
+            <span class="tag tag-info">システム</span>
+          </div>
+          <ul>
+            <li>
+              BUMP通知・定期メッセージ・予約投稿・タイマー・
+              でりえんカレンダー・プレミアム管理・ランクの期間通知・
+              プロフィール v2 の処理を MongoDB 上で排他制御するようにしました
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- ========================================================= -->
       <!-- v1.10.3 — スティッキー連投セーフガード・ランクボーナス設定基盤・カラーピッカー対応 -->
       <!-- ========================================================= -->
 
