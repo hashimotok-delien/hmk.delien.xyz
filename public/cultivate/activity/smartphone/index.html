@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b0b14">
+  <title>スマホ | Cultivate Activity</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="stage">
+    <div class="device" id="device">
+      <div class="bezel">
+        <span class="camera" aria-hidden="true"></span>
+
+        <div class="screen">
+          <!-- ステータスバー -->
+          <div class="status-bar" aria-hidden="true">
+            <span class="status-time" id="status-time">9:41</span>
+            <span class="status-date" id="status-date"></span>
+            <span class="status-icons">
+              <svg class="status-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 18.5a1.5 1.5 0 1 0 0 .01zM4.9 10.2a10.1 10.1 0 0 1 14.2 0l-1.5 1.5a8 8 0 0 0-11.2 0zM1.8 7.1a14.4 14.4 0 0 1 20.4 0l-1.5 1.5a12.3 12.3 0 0 0-17.4 0z"/>
+              </svg>
+              <span class="battery" aria-hidden="true"><span class="battery-level"></span></span>
+            </span>
+          </div>
+
+          <!-- ホーム画面 -->
+          <section class="home-screen" id="home-screen" aria-label="ホーム画面">
+            <button class="account-widget" id="account-widget" type="button" aria-label="Discord アカウントの連携状態">
+              <span class="account-widget__avatar" id="account-avatar" aria-hidden="true">?</span>
+              <span class="account-widget__info">
+                <span class="account-widget__name" id="account-name">Discord アカウント</span>
+                <span class="account-widget__status" id="account-status">確認中…</span>
+              </span>
+              <span class="account-widget__badge" id="account-badge" aria-hidden="true">…</span>
+            </button>
+
+            <div class="home-grid">
+              <button class="app-icon" type="button" data-app="calculator" data-label="電卓">
+                <span class="app-icon__glyph app-icon__glyph--calculator" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect x="13" y="10" width="38" height="14" rx="3.5" fill="#1c1c1e"/>
+                    <rect x="13" y="30" width="11" height="8" rx="2.6" fill="#8e8e93"/>
+                    <rect x="26.5" y="30" width="11" height="8" rx="2.6" fill="#8e8e93"/>
+                    <rect x="40" y="30" width="11" height="8" rx="2.6" fill="#ff9f0a"/>
+                    <rect x="13" y="42" width="11" height="8" rx="2.6" fill="#636366"/>
+                    <rect x="26.5" y="42" width="11" height="8" rx="2.6" fill="#636366"/>
+                    <rect x="40" y="42" width="11" height="8" rx="2.6" fill="#ff9f0a"/>
+                  </svg>
+                </span>
+                <span class="app-icon__label">電卓</span>
+              </button>
+
+              <button class="app-icon" type="button" data-app="calendar" data-label="カレンダー">
+                <span class="app-icon__glyph app-icon__glyph--calendar" aria-hidden="true">
+                  <span class="calendar-icon">
+                    <span class="calendar-icon__month" id="calendar-month">12月</span>
+                    <span class="calendar-icon__day" id="calendar-day">31</span>
+                  </span>
+                </span>
+                <span class="app-icon__label">カレンダー</span>
+              </button>
+
+              <button class="app-icon" type="button" data-app="clock" data-label="時計">
+                <span class="app-icon__glyph app-icon__glyph--clock" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="24" fill="#fff"/>
+                    <line id="clock-hour" x1="32" y1="32" x2="32" y2="18" stroke="#1c1c1e" stroke-width="4" stroke-linecap="round"/>
+                    <line id="clock-minute" x1="32" y1="32" x2="32" y2="12" stroke="#1c1c1e" stroke-width="2.6" stroke-linecap="round"/>
+                    <circle cx="32" cy="32" r="2.6" fill="#ff9f0a"/>
+                  </svg>
+                </span>
+                <span class="app-icon__label">時計</span>
+              </button>
+
+              <button class="app-icon" type="button" data-app="weather" data-label="天気">
+                <span class="app-icon__glyph app-icon__glyph--weather" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="42" cy="23" r="10" fill="#ffd60a"/>
+                    <path d="M20 47a11 11 0 0 1 1.6-21.9A14 14 0 0 1 48.6 29 10 10 0 0 1 47 47z" fill="#fff"/>
+                  </svg>
+                </span>
+                <span class="app-icon__label">天気</span>
+              </button>
+
+              <button class="app-icon" type="button" data-app="notes" data-label="メモ">
+                <span class="app-icon__glyph app-icon__glyph--notes" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect x="10" y="10" width="44" height="44" rx="7" fill="#fffdf2"/>
+                    <rect x="10" y="10" width="44" height="9" rx="4" fill="#ffd60a"/>
+                    <g stroke="#d1d1d6" stroke-width="2" stroke-linecap="round">
+                      <line x1="17" y1="28" x2="47" y2="28"/>
+                      <line x1="17" y1="35" x2="47" y2="35"/>
+                      <line x1="17" y1="42" x2="38" y2="42"/>
+                    </g>
+                  </svg>
+                </span>
+                <span class="app-icon__label">メモ</span>
+              </button>
+
+              <button class="app-icon" type="button" data-app="camera" data-label="カメラ">
+                <span class="app-icon__glyph app-icon__glyph--camera" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect x="7" y="18" width="50" height="33" rx="8" fill="#f2f2f7"/>
+                    <rect x="22" y="12" width="20" height="9" rx="3" fill="#f2f2f7"/>
+                    <circle cx="32" cy="34.5" r="11" fill="#3a3a3c"/>
+                    <circle cx="32" cy="34.5" r="7" fill="#1c1c1e"/>
+                    <circle cx="35" cy="31.5" r="2.4" fill="#8e8e93"/>
+                    <circle cx="47" cy="24" r="2" fill="#ffcc00"/>
+                  </svg>
+                </span>
+                <span class="app-icon__label">カメラ</span>
+              </button>
+
+              <button class="app-icon" type="button" data-app="photos" data-label="写真">
+                <span class="app-icon__glyph app-icon__glyph--photos" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="17" r="7" fill="#ff9500"/>
+                    <circle cx="42.6" cy="21.4" r="7" fill="#ffcc00"/>
+                    <circle cx="47" cy="32" r="7" fill="#34c759"/>
+                    <circle cx="42.6" cy="42.6" r="7" fill="#00c7be"/>
+                    <circle cx="32" cy="47" r="7" fill="#007aff"/>
+                    <circle cx="21.4" cy="42.6" r="7" fill="#5856d6"/>
+                    <circle cx="17" cy="32" r="7" fill="#af52de"/>
+                    <circle cx="21.4" cy="21.4" r="7" fill="#ff2d55"/>
+                    <circle cx="32" cy="32" r="6" fill="#fff"/>
+                  </svg>
+                </span>
+                <span class="app-icon__label">写真</span>
+              </button>
+
+              <button class="app-icon" type="button" data-app="music" data-label="ミュージック">
+                <span class="app-icon__glyph app-icon__glyph--music" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <g fill="#fff">
+                      <ellipse cx="24" cy="45" rx="7" ry="5" transform="rotate(-18 24 45)"/>
+                      <ellipse cx="43" cy="40" rx="7" ry="5" transform="rotate(-18 43 40)"/>
+                      <rect x="28.5" y="18" width="3.5" height="27"/>
+                      <rect x="47.5" y="13" width="3.5" height="27"/>
+                      <path d="M28.5 18l22.5-5v7l-22.5 5z"/>
+                    </g>
+                  </svg>
+                </span>
+                <span class="app-icon__label">ミュージック</span>
+              </button>
+
+              <button class="app-icon" type="button" data-app="maps" data-label="マップ">
+                <span class="app-icon__glyph app-icon__glyph--maps" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect width="64" height="64" fill="#a7e0a0"/>
+                    <path d="M0 44c12-6 20 4 32-2s20-10 32-4v26H0z" fill="#7cc8f5"/>
+                    <path d="M0 22c14-8 28 6 42-2s16-6 22-2v12c-10-2-16 2-26 6s-24 2-38-4z" fill="#f6e27a"/>
+                    <path d="M32 8c-7 0-12 5-12 12 0 9 12 22 12 22s12-13 12-22c0-7-5-12-12-12z" fill="#ff3b30"/>
+                    <circle cx="32" cy="20" r="4.5" fill="#fff"/>
+                  </svg>
+                </span>
+                <span class="app-icon__label">マップ</span>
+              </button>
+
+              <button class="app-icon" type="button" data-app="settings" data-label="設定">
+                <span class="app-icon__glyph app-icon__glyph--settings" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <g fill="#fff">
+                      <rect x="29" y="6" width="6" height="13" rx="2"/>
+                      <rect x="29" y="45" width="6" height="13" rx="2"/>
+                      <rect x="6" y="29" width="13" height="6" rx="2"/>
+                      <rect x="45" y="29" width="13" height="6" rx="2"/>
+                      <g transform="rotate(45 32 32)">
+                        <rect x="29" y="6" width="6" height="13" rx="2"/>
+                        <rect x="29" y="45" width="6" height="13" rx="2"/>
+                        <rect x="6" y="29" width="13" height="6" rx="2"/>
+                        <rect x="45" y="29" width="13" height="6" rx="2"/>
+                      </g>
+                      <circle cx="32" cy="32" r="15"/>
+                      <circle cx="32" cy="32" r="7" fill="#6b6b70"/>
+                    </g>
+                  </svg>
+                </span>
+                <span class="app-icon__label">設定</span>
+              </button>
+
+              <button class="app-icon" type="button" data-app="files" data-label="ファイル">
+                <span class="app-icon__glyph app-icon__glyph--files" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M8 17a5 5 0 0 1 5-5h13l6 7h19a5 5 0 0 1 5 5v25a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="#3f9bff"/>
+                    <path d="M8 26h48v22a5 5 0 0 1-5 5H13a5 5 0 0 1-5-5z" fill="#6db8ff"/>
+                  </svg>
+                </span>
+                <span class="app-icon__label">ファイル</span>
+              </button>
+
+              <button class="app-icon" type="button" data-app="cultivate" data-label="Cultivate">
+                <span class="app-icon__glyph app-icon__glyph--cultivate" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M43 20a16 16 0 1 0 0 24" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+                    <circle cx="47" cy="16" r="3.5" fill="#7dffb2"/>
+                  </svg>
+                </span>
+                <span class="app-icon__label">Cultivate</span>
+              </button>
+            </div>
+
+            <div class="page-dots" aria-hidden="true">
+              <span class="page-dot is-active"></span>
+              <span class="page-dot"></span>
+            </div>
+
+            <div class="dock" aria-label="Dock">
+              <button class="app-icon app-icon--dock" type="button" data-app="phone" data-label="電話">
+                <span class="app-icon__glyph app-icon__glyph--phone" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M20 10c2 0 4 1 5 3l4 8c1 2 0 4-2 5l-4 3c3 6 8 11 14 14l3-4c1-2 3-3 5-2l8 4c2 1 3 3 3 5v7c0 3-3 5-6 5C28 58 6 36 6 14c0-2 2-4 5-4z" fill="#fff"/>
+                  </svg>
+                </span>
+              </button>
+
+              <button class="app-icon app-icon--dock" type="button" data-app="safari" data-label="Safari">
+                <span class="app-icon__glyph app-icon__glyph--safari" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <circle cx="32" cy="32" r="25" fill="#e5e5ea"/>
+                    <circle cx="32" cy="32" r="21" fill="#0a84ff"/>
+                    <polygon points="42,22 34,34 32,32" fill="#ff3b30"/>
+                    <polygon points="22,42 30,30 32,32" fill="#fff"/>
+                  </svg>
+                </span>
+              </button>
+
+              <button class="app-icon app-icon--dock" type="button" data-app="mail" data-label="メール">
+                <span class="app-icon__glyph app-icon__glyph--mail" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <rect x="9" y="16" width="46" height="32" rx="6" fill="#fff"/>
+                    <path d="M10 21l22 16 22-16" fill="none" stroke="#0a84ff" stroke-width="3.5" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+              </button>
+
+              <button class="app-icon app-icon--dock" type="button" data-app="messages" data-label="メッセージ">
+                <span class="app-icon__glyph app-icon__glyph--messages" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" aria-hidden="true">
+                    <path d="M32 13c-12 0-21 7.5-21 17 0 5.4 3.2 10.2 8.3 13.2-.5 3-2 5.8-4.6 7.8 3.9-.3 7.6-1.7 10.4-3.9 2.2.6 4.5.9 6.9.9 12 0 21-7.5 21-17S44 13 32 13z" fill="#fff"/>
+                  </svg>
+                </span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 電卓アプリ -->
+          <section class="calculator" id="calculator-app" aria-hidden="true" aria-label="電卓" inert>
+            <div class="calc-display">
+              <div class="calc-expression" id="calc-expression"></div>
+              <output class="calc-result" id="calc-result" aria-live="polite">0</output>
+            </div>
+
+            <div class="calc-keys" id="calc-keys" role="group" aria-label="電卓のキー">
+              <button class="calc-key calc-key--function" type="button" data-action="clear" id="clear-key" aria-label="クリア">AC</button>
+              <button class="calc-key calc-key--function" type="button" data-action="sign" aria-label="符号を切り替え">±</button>
+              <button class="calc-key calc-key--function" type="button" data-action="percent" aria-label="パーセント">%</button>
+              <button class="calc-key calc-key--operator" type="button" data-action="operator" data-value="÷" aria-label="割る">÷</button>
+
+              <button class="calc-key" type="button" data-action="digit" data-value="7">7</button>
+              <button class="calc-key" type="button" data-action="digit" data-value="8">8</button>
+              <button class="calc-key" type="button" data-action="digit" data-value="9">9</button>
+              <button class="calc-key calc-key--operator" type="button" data-action="operator" data-value="×" aria-label="掛ける">×</button>
+
+              <button class="calc-key" type="button" data-action="digit" data-value="4">4</button>
+              <button class="calc-key" type="button" data-action="digit" data-value="5">5</button>
+              <button class="calc-key" type="button" data-action="digit" data-value="6">6</button>
+              <button class="calc-key calc-key--operator" type="button" data-action="operator" data-value="−" aria-label="引く">−</button>
+
+              <button class="calc-key" type="button" data-action="digit" data-value="1">1</button>
+              <button class="calc-key" type="button" data-action="digit" data-value="2">2</button>
+              <button class="calc-key" type="button" data-action="digit" data-value="3">3</button>
+              <button class="calc-key calc-key--operator" type="button" data-action="operator" data-value="+" aria-label="足す">+</button>
+
+              <button class="calc-key calc-key--zero" type="button" data-action="digit" data-value="0">0</button>
+              <button class="calc-key" type="button" data-action="decimal" aria-label="小数点">.</button>
+              <button class="calc-key calc-key--operator" type="button" data-action="equals" aria-label="イコール">=</button>
+            </div>
+          </section>
+
+          <!-- 設定アプリ -->
+          <section class="settings-app" id="settings-app" aria-hidden="true" aria-label="設定" inert>
+            <header class="settings-header">
+              <h1 class="settings-title">設定</h1>
+            </header>
+            <div class="settings-scroll">
+              <div class="settings-section-label">アカウント</div>
+              <div class="settings-card account-card">
+                <div class="settings-account__avatar" id="settings-avatar" aria-hidden="true">?</div>
+                <div class="settings-account__info">
+                  <div class="settings-account__name" id="settings-display-name">Discord アカウント未連携</div>
+                  <div class="settings-account__username" id="settings-username">@—</div>
+                  <div class="settings-account__id" id="settings-userid">ID: —</div>
+                </div>
+              </div>
+
+              <div class="settings-section-label">外観</div>
+              <div class="settings-card">
+                <div class="settings-row">
+                  <span class="settings-row__label">端末カラー</span>
+                  <div class="segmented" id="device-color-control" role="group" aria-label="端末カラー">
+                    <button class="segmented__item" type="button" data-color="white">ホワイト</button>
+                    <button class="segmented__item" type="button" data-color="black">ブラック</button>
+                  </div>
+                </div>
+                <div class="settings-row">
+                  <span class="settings-row__label">外観モード</span>
+                  <div class="segmented" id="appearance-control" role="group" aria-label="外観モード">
+                    <button class="segmented__item" type="button" data-appearance="auto">自動</button>
+                    <button class="segmented__item" type="button" data-appearance="light">ライト</button>
+                    <button class="segmented__item" type="button" data-appearance="dark">ダーク</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Cultivate アプリ -->
+          <section class="cultivate-app" id="cultivate-app" aria-hidden="true" aria-label="Cultivate" inert>
+            <header class="cultivate-header">
+              <div class="cultivate-title">𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮</div>
+              <div class="cultivate-subtitle" id="cultivate-subtitle">Bot 設定</div>
+            </header>
+            <div class="cultivate-scroll" id="cultivate-content"></div>
+          </section>
+
+          <div class="toast" id="toast" role="status" aria-live="polite"></div>
+        </div>
+
+        <button class="home-button" id="home-button" type="button" aria-label="ホーム画面に戻る" title="ホーム">
+          <span class="home-button__dot" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </main>
+  <noscript>
+    <p class="noscript">このアクティビティを表示するには JavaScript を有効にしてください。</p>
+  </noscript>
+  <script src="vendor/discord-embedded-app-sdk.js"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
