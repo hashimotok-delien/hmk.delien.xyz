@@ -1823,6 +1823,9 @@
 
     groups.forEach((group, groupIndex) => {
       const details = createEl("details", "cultivate-group");
+      if (group.id) {
+        details.dataset.groupId = String(group.id);
+      }
       if (groupIndex === 0) {
         details.open = true;
       }
