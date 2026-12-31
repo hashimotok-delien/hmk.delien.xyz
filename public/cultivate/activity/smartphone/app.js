@@ -64,7 +64,7 @@
     );
   }
 
-  function showBlockedScreen() {
+  function showBlockedScreen(message) {
     document.body.innerHTML = "";
     const wrap = document.createElement("main");
     wrap.className = "blocked-screen";
@@ -74,6 +74,7 @@
     const text = document.createElement("div");
     text.className = "blocked-screen__text";
     text.textContent =
+      message ||
       "このページは Discord のアクティビティから開いてください。";
     wrap.appendChild(title);
     wrap.appendChild(text);
@@ -403,11 +404,14 @@
         body: JSON.stringify({ code }),
       });
       if (!tokenResponse.ok) {
-        throw new Error(
-          await readErrorBody(
-            tokenResponse, "トークン交換に失敗しました"
-          )
+        const tokenError = await readErrorBody(
+          tokenResponse, "トークン交換に失敗しました"
         );
+        if (tokenResponse.status === 403) {
+          showBlockedScreen(tokenError);
+          return;
+        }
+        throw new Error(tokenError);
       }
       const tokenData = await tokenResponse.json();
       const accessToken = tokenData.access_token;
@@ -439,12 +443,15 @@
         { headers: { Authorization: `Bearer ${accessToken}` } }
       );
       if (!sessionResponse.ok) {
-        throw new Error(
-          await readErrorBody(
-            sessionResponse,
-            "セッション情報を取得できませんでした"
-          )
+        const sessionError = await readErrorBody(
+          sessionResponse,
+          "セッション情報を取得できませんでした"
         );
+        if (sessionResponse.status === 403) {
+          showBlockedScreen(sessionError);
+          return;
+        }
+        throw new Error(sessionError);
       }
       const sessionData = await sessionResponse.json();
       if (sessionData.user) {
