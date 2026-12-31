@@ -6,20 +6,22 @@
   <meta name="color-scheme" content="dark">
   <meta name="theme-color" content="#0b0b14">
   <title>スマホ | Cultivate Activity</title>
-  <link rel="icon" type="image/webp" href="../../assets/img/cultivate_icon.webp">
-  <link rel="stylesheet" href="style.css?v=20261231a">
+  <link rel="icon" type="image/webp" href="assets/img/cultivate_icon.webp">
+  <link rel="stylesheet" href="style.css?v=20261231d">
 </head>
 <body>
   <main class="stage">
     <div class="device" id="device">
       <div class="bezel">
-        <span class="camera" aria-hidden="true"></span>
-
         <div class="screen">
+          <span class="dynamic-island" aria-hidden="true"></span>
+
           <!-- ステータスバー -->
           <div class="status-bar" aria-hidden="true">
-            <span class="status-time" id="status-time">9:41</span>
-            <span class="status-date" id="status-date"></span>
+            <span class="status-left">
+              <span class="status-time" id="status-time">9:41</span>
+              <span class="status-date" id="status-date"></span>
+            </span>
             <span class="status-icons">
               <svg class="status-icon" viewBox="0 0 24 24" aria-hidden="true">
                 <path d="M12 18.5a1.5 1.5 0 1 0 0 .01zM4.9 10.2a10.1 10.1 0 0 1 14.2 0l-1.5 1.5a8 8 0 0 0-11.2 0zM1.8 7.1a14.4 14.4 0 0 1 20.4 0l-1.5 1.5a12.3 12.3 0 0 0-17.4 0z"/>
@@ -195,7 +197,7 @@
 
               <button class="app-icon" type="button" data-app="cultivate" data-label="Cultivate">
                 <span class="app-icon__glyph app-icon__glyph--cultivate" aria-hidden="true">
-                  <img class="app-icon__img" src="../../assets/img/cultivate_icon.webp" alt="" draggable="false">
+                  <img class="app-icon__img" src="assets/img/cultivate_icon.webp" alt="" draggable="false">
                 </span>
                 <span class="app-icon__label">Cultivate</span>
               </button>
@@ -319,18 +321,23 @@
           <!-- Cultivate アプリ -->
           <section class="cultivate-app" id="cultivate-app" aria-hidden="true" aria-label="Cultivate" inert>
             <header class="cultivate-header">
-              <div class="cultivate-title">𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮</div>
-              <div class="cultivate-subtitle" id="cultivate-subtitle">Bot 設定</div>
+              <div class="cultivate-header__title-wrap">
+                <div class="cultivate-title">𝓒𝓾𝓵𝓽𝓲𝓿𝓪𝓽𝓮</div>
+                <div class="cultivate-subtitle" id="cultivate-subtitle">Bot 設定</div>
+              </div>
+              <button class="cultivate-sidebar-toggle" id="cultivate-sidebar-toggle" type="button" aria-label="サイドバーの表示を切り替え" aria-expanded="true">☰</button>
             </header>
-            <div class="cultivate-scroll" id="cultivate-content"></div>
+            <div class="cultivate-body" id="cultivate-content"></div>
+            <div class="cultivate-savebar" id="cultivate-savebar" role="status">
+              <span class="cultivate-savebar__text" id="cultivate-savebar-text">未保存の変更があります</span>
+              <button class="cultivate-save" id="cultivate-savebar-button" type="button">保存</button>
+            </div>
           </section>
 
           <div class="toast" id="toast" role="status" aria-live="polite"></div>
-        </div>
 
-        <button class="home-button" id="home-button" type="button" aria-label="ホーム画面に戻る" title="ホーム">
-          <span class="home-button__dot" aria-hidden="true"></span>
-        </button>
+          <button class="home-indicator" id="home-indicator" type="button" aria-label="ホーム画面に戻る" title="ホーム"></button>
+        </div>
       </div>
     </div>
   </main>
@@ -338,7 +345,7 @@
     <p class="noscript">このアクティビティを表示するには JavaScript を有効にしてください。</p>
   </noscript>
   <script src="vendor/discord-embedded-app-sdk.js?v=2.5.0"></script>
-  <script src="config.js?v=20261231a"></script>
-  <script src="app.js?v=20261231a"></script>
+  <script src="config.js?v=20261231d"></script>
+  <script src="app.js?v=20261231d"></script>
 </body>
 </html>

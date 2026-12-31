@@ -7,7 +7,7 @@
 
   const homeScreen = document.getElementById("home-screen");
   const calculatorApp = document.getElementById("calculator-app");
-  const homeButton = document.getElementById("home-button");
+  const homeIndicator = document.getElementById("home-indicator");
   const toast = document.getElementById("toast");
 
   const statusTime = document.getElementById("status-time");
@@ -41,6 +41,50 @@
   const appearanceControl = document.getElementById("appearance-control");
   const cultivateSubtitle = document.getElementById("cultivate-subtitle");
   const cultivateContent = document.getElementById("cultivate-content");
+
+  // Discord Activity 経由（frame_id あり）以外の直接アクセスは拒否する。
+  // ローカル開発（localhost / プライベート IP / file://）はデザイン確認用に許可。
+  const hasDiscordFrame = new URLSearchParams(
+    window.location.search
+  ).has("frame_id");
+
+  function isLocalPreviewHost() {
+    if (window.location.protocol === "file:") {
+      return true;
+    }
+    const host = window.location.hostname;
+    return (
+      host === "localhost" ||
+      host === "127.0.0.1" ||
+      host === "::1" ||
+      host === "[::1]" ||
+      /^10\./.test(host) ||
+      /^192\.168\./.test(host) ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(host)
+    );
+  }
+
+  function showBlockedScreen() {
+    document.body.innerHTML = "";
+    const wrap = document.createElement("main");
+    wrap.className = "blocked-screen";
+    const title = document.createElement("div");
+    title.className = "blocked-screen__title";
+    title.textContent = "Cultivate";
+    const text = document.createElement("div");
+    text.className = "blocked-screen__text";
+    text.textContent =
+      "このページは Discord のアクティビティから開いてください。";
+    wrap.appendChild(title);
+    wrap.appendChild(text);
+    document.body.appendChild(wrap);
+    document.title = "Cultivate";
+  }
+
+  if (!hasDiscordFrame && !isLocalPreviewHost()) {
+    showBlockedScreen();
+    return;
+  }
 
   // ------------------------------------------------------------
   // 時計・カレンダー
@@ -122,7 +166,9 @@
     homeScreen.classList.remove("is-launching");
   }
 
-  homeButton.addEventListener("click", goHome);
+  if (homeIndicator) {
+    homeIndicator.addEventListener("click", goHome);
+  }
 
   let toastTimer = 0;
 
@@ -155,9 +201,6 @@
   // ------------------------------------------------------------
 
   const smartphoneConfig = window.SMARTPHONE_CONFIG || {};
-  const hasDiscordFrame = new URLSearchParams(
-    window.location.search
-  ).has("frame_id");
 
   const authState = {
     mode: hasDiscordFrame ? "discord" : "browser",
@@ -413,6 +456,17 @@
       authState.permissionMessage = sessionData.permission_message || "";
       authState.status = "linked";
       authState.message = "";
+      const remoteDeviceSettings = applyRemoteDeviceSettings(
+        sessionData.smartphone &&
+          sessionData.smartphone.device_settings
+      );
+      if (
+        !remoteDeviceSettings &&
+        sessionData.smartphone &&
+        sessionData.smartphone.linked
+      ) {
+        syncDeviceSettingsToServer();
+      }
       notifyAuthChanged();
     } catch (error) {
       const message =
@@ -548,10 +602,76 @@
     renderSettingsControls();
   }
 
+  function normalizeDeviceSettings(raw) {
+    if (!raw || typeof raw !== "object") {
+      return null;
+    }
+    const color =
+      raw.color === "black" || raw.color === "white"
+        ? raw.color
+        : null;
+    const appearance = ["auto", "light", "dark"].includes(
+      raw.appearance
+    )
+      ? raw.appearance
+      : null;
+    if (!color || !appearance) {
+      return null;
+    }
+    return { color, appearance };
+  }
+
+  function applyRemoteDeviceSettings(raw) {
+    const normalized = normalizeDeviceSettings(raw);
+    if (!normalized) {
+      return false;
+    }
+    deviceSettings.color = normalized.color;
+    deviceSettings.appearance = normalized.appearance;
+    saveDeviceSettings();
+    applyDeviceSettings();
+    return true;
+  }
+
+  let deviceSyncTimer = 0;
+
+  function syncDeviceSettingsToServer() {
+    if (authState.status !== "linked" || !authState.accessToken) {
+      return;
+    }
+    window.clearTimeout(deviceSyncTimer);
+    deviceSyncTimer = window.setTimeout(async () => {
+      try {
+        const response = await fetch(
+          `${getApiBase()}/activity/preferences`,
+          {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${authState.accessToken}`,
+            },
+            body: JSON.stringify({
+              device_settings: {
+                color: deviceSettings.color,
+                appearance: deviceSettings.appearance,
+              },
+            }),
+          }
+        );
+        if (!response.ok) {
+          throw new Error("failed");
+        }
+      } catch (error) {
+        showToast("外観設定を端末間で同期できませんでした");
+      }
+    }, 350);
+  }
+
   function setDeviceSetting(key, value) {
     deviceSettings[key] = value;
     saveDeviceSettings();
     applyDeviceSettings();
+    syncDeviceSettingsToServer();
   }
 
   if (deviceColorControl) {
@@ -639,6 +759,11 @@
     botId: null,
     schema: null,
     settings: {},
+    draft: {},
+    activeGroupId: null,
+    groupControls: [],
+    presetSelections: {},
+    captureError: "",
     guildMeta: { channels: [], roles: [] },
     error: "",
   };
@@ -817,6 +942,10 @@
           ? data.schema
           : { groups: [] };
       cultivateState.settings = data.settings || {};
+      cultivateState.draft = cloneValue(cultivateState.settings) || {};
+      cultivateState.activeGroupId = null;
+      cultivateState.presetSelections = {};
+      cultivateState.captureError = "";
       const meta = data.guild_meta || {};
       cultivateState.guildMeta = {
         name: meta.name || "",
@@ -841,11 +970,11 @@
   function currentFieldValue(field) {
     if (
       Object.prototype.hasOwnProperty.call(
-        cultivateState.settings,
+        cultivateState.draft,
         field.key
       )
     ) {
-      return cultivateState.settings[field.key];
+      return cultivateState.draft[field.key];
     }
     return field.default === undefined ? null : field.default;
   }
@@ -877,31 +1006,212 @@
     }));
   }
 
-  function createSelect(options, current, multiple) {
-    const select = createEl("select", "cultivate-select");
-    if (multiple) {
-      select.multiple = true;
+  const openSelectClosers = new Set();
+  let selectGlobalListenersAttached = false;
+
+  function ensureSelectGlobalListeners() {
+    if (selectGlobalListenersAttached) {
+      return;
     }
-    const values = Array.isArray(current) ? current : [current];
-    const selected = new Set(
-      values
-        .filter((v) => v !== null && v !== undefined && v !== "")
-        .map((v) => String(v))
-    );
-    if (!multiple) {
-      const blank = createEl("option", "", "（未設定）");
-      blank.value = "";
-      select.appendChild(blank);
-    }
-    options.forEach((option) => {
-      const el = createEl("option", "", option.name || option.id);
-      el.value = String(option.id);
-      if (selected.has(String(option.id))) {
-        el.selected = true;
-      }
-      select.appendChild(el);
+    selectGlobalListenersAttached = true;
+    document.addEventListener("click", () => {
+      openSelectClosers.forEach((close) => close());
     });
-    return select;
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape") {
+        openSelectClosers.forEach((close) => close());
+      }
+    });
+  }
+
+  function createDiscordSelect(
+    options,
+    value,
+    multiple,
+    onChange,
+    ariaLabel,
+    disabled
+  ) {
+    let list = Array.isArray(options) ? options.slice() : [];
+    const isMulti = Boolean(multiple);
+    let selected = isMulti
+      ? new Set(
+          (Array.isArray(value) ? value : [])
+            .filter((v) => v !== null && v !== undefined && v !== "")
+            .map((v) => String(v))
+        )
+      : value === null || value === undefined
+        ? ""
+        : String(value);
+    let open = false;
+    let optionButtons = [];
+
+    const container = createEl("div", "dc-select");
+    const trigger = createEl("button", "dc-select__trigger");
+    trigger.type = "button";
+    trigger.setAttribute("aria-haspopup", "listbox");
+    trigger.setAttribute("aria-expanded", "false");
+    if (ariaLabel) {
+      trigger.setAttribute("aria-label", ariaLabel);
+    }
+    const valueEl = createEl("span", "dc-select__value");
+    const chevron = createEl("span", "dc-select__chevron");
+    chevron.setAttribute("aria-hidden", "true");
+    trigger.appendChild(valueEl);
+    trigger.appendChild(chevron);
+    const menu = createEl("div", "dc-select__menu");
+    menu.setAttribute("role", "listbox");
+    if (isMulti) {
+      menu.classList.add("dc-select__menu--multi");
+    }
+
+    function readValue() {
+      if (isMulti) {
+        return Array.from(selected).map((item) => String(item));
+      }
+      return selected === "" ? null : selected;
+    }
+
+    function selectedLabels() {
+      if (isMulti) {
+        return list
+          .filter((option) => selected.has(String(option.value)))
+          .map((option) => option.label);
+      }
+      const found = list.find(
+        (option) => String(option.value) === selected
+      );
+      return found ? [found.label] : [];
+    }
+
+    function updateTrigger() {
+      const labels = selectedLabels();
+      if (labels.length === 0) {
+        valueEl.textContent = isMulti
+          ? "選択してください"
+          : "（未設定）";
+        valueEl.classList.add("is-placeholder");
+      } else {
+        let text = labels.join(", ");
+        if (isMulti && labels.length > 2) {
+          text =
+            `${labels[0]}, ${labels[1]} 他` +
+            `${labels.length - 2}件`;
+        }
+        valueEl.textContent = text;
+        valueEl.classList.remove("is-placeholder");
+      }
+      optionButtons.forEach((button) => {
+        const optionValue = button.dataset.value;
+        const isSelected = isMulti
+          ? selected.has(optionValue)
+          : optionValue === selected;
+        button.classList.toggle("is-selected", isSelected);
+        button.setAttribute(
+          "aria-selected",
+          isSelected ? "true" : "false"
+        );
+      });
+    }
+
+    function close() {
+      if (!open) {
+        return;
+      }
+      open = false;
+      container.classList.remove("is-open");
+      trigger.setAttribute("aria-expanded", "false");
+      openSelectClosers.delete(closeSelf);
+    }
+
+    const closeSelf = () => close();
+
+    function openMenu() {
+      ensureSelectGlobalListeners();
+      openSelectClosers.forEach((fn) => fn());
+      open = true;
+      container.classList.add("is-open");
+      trigger.setAttribute("aria-expanded", "true");
+      openSelectClosers.add(closeSelf);
+    }
+
+    function makeOption(option) {
+      const button = createEl("button", "dc-select__option");
+      button.type = "button";
+      button.dataset.value = String(option.value);
+      button.setAttribute("role", "option");
+      button.appendChild(
+        createEl("span", "dc-select__option-label", option.label)
+      );
+      const check = createEl("span", "dc-select__check", "✓");
+      check.setAttribute("aria-hidden", "true");
+      button.appendChild(check);
+      button.addEventListener("click", (event) => {
+        event.stopPropagation();
+        if (isMulti) {
+          const optionValue = String(option.value);
+          if (selected.has(optionValue)) {
+            selected.delete(optionValue);
+          } else {
+            selected.add(optionValue);
+          }
+          updateTrigger();
+          if (onChange) {
+            onChange(readValue());
+          }
+        } else {
+          selected = String(option.value);
+          updateTrigger();
+          close();
+          if (onChange) {
+            onChange(readValue());
+          }
+        }
+      });
+      optionButtons.push(button);
+      return button;
+    }
+
+    function rebuildMenu() {
+      menu.innerHTML = "";
+      optionButtons = [];
+      list.forEach((option) => menu.appendChild(makeOption(option)));
+      updateTrigger();
+    }
+
+    trigger.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (trigger.disabled) {
+        return;
+      }
+      if (open) {
+        close();
+      } else {
+        openMenu();
+      }
+    });
+
+    container.appendChild(trigger);
+    container.appendChild(menu);
+    if (disabled) {
+      trigger.disabled = true;
+    }
+    rebuildMenu();
+
+    return {
+      node: container,
+      read: readValue,
+      setDisabled: (nextDisabled) => {
+        if (nextDisabled) {
+          close();
+        }
+        trigger.disabled = Boolean(nextDisabled);
+      },
+      setOptions: (nextOptions) => {
+        list = Array.isArray(nextOptions) ? nextOptions.slice() : [];
+        rebuildMenu();
+      },
+    };
   }
 
   function wrapField(field, inputNode) {
@@ -1034,10 +1344,19 @@
           },
         };
       }
-      const select = createSelect(options, value, false);
+      const select = createDiscordSelect(
+        options.map((option) => ({
+          value: String(option.id),
+          label: option.name || String(option.id),
+        })),
+        value,
+        false,
+        () => notifyCultivateChange(),
+        field.label || field.key
+      );
       return {
-        node: wrapField(field, select),
-        read: () => (select.value === "" ? null : select.value),
+        node: wrapField(field, select.node),
+        read: () => select.read(),
       };
     }
 
@@ -1057,11 +1376,19 @@
               .filter((line) => line !== ""),
         };
       }
-      const select = createSelect(options, value, true);
+      const select = createDiscordSelect(
+        options.map((option) => ({
+          value: String(option.id),
+          label: option.name || String(option.id),
+        })),
+        value,
+        true,
+        () => notifyCultivateChange(),
+        field.label || field.key
+      );
       return {
-        node: wrapField(field, select),
-        read: () =>
-          Array.from(select.selectedOptions).map((o) => o.value),
+        node: wrapField(field, select.node),
+        read: () => select.read(),
       };
     }
 
@@ -1074,33 +1401,19 @@
           "選択肢を取得できないため編集できません"
         );
       }
-      if (type === "multiselect") {
-        const select = createSelect(
-          options.map((option) => ({
-            id: option.value,
-            name: option.label,
-          })),
-          value,
-          true
-        );
-        return {
-          node: wrapField(field, select),
-          read: () =>
-            Array.from(select.selectedOptions).map((o) => o.value),
-        };
-      }
-      const select = createEl("select", "cultivate-select");
-      options.forEach((option) => {
-        const el = createEl("option", "", String(option.label));
-        el.value = String(option.value);
-        if (String(option.value) === String(value)) {
-          el.selected = true;
-        }
-        select.appendChild(el);
-      });
+      const select = createDiscordSelect(
+        options.map((option) => ({
+          value: String(option.value),
+          label: String(option.label),
+        })),
+        value,
+        type === "multiselect",
+        () => notifyCultivateChange(),
+        field.label || field.key
+      );
       return {
-        node: wrapField(field, select),
-        read: () => select.value,
+        node: wrapField(field, select.node),
+        read: () => select.read(),
       };
     }
 
@@ -1298,6 +1611,7 @@
           rows.splice(index, 1);
         }
         row.remove();
+        notifyCultivateChange();
       });
       rows.push(entry);
       rowsWrap.appendChild(row);
@@ -1312,9 +1626,10 @@
       `＋ ${field.add_label || "行を追加"}`
     );
     add.type = "button";
-    add.addEventListener("click", () =>
-      addRow("", defaultFieldValue(valueField))
-    );
+    add.addEventListener("click", () => {
+      addRow("", defaultFieldValue(valueField));
+      notifyCultivateChange();
+    });
     wrap.appendChild(rowsWrap);
     wrap.appendChild(add);
 
@@ -1404,6 +1719,7 @@
         }
         row.remove();
         updateAddState();
+        notifyCultivateChange();
       });
       rows.push(entry);
       rowsWrap.appendChild(row);
@@ -1430,6 +1746,7 @@
         }
       });
       makeRow(blank);
+      notifyCultivateChange();
     });
 
     items.forEach((item) => makeRow(item));
@@ -1484,31 +1801,29 @@
       : ["create", "duplicate", "rename", "delete"];
     const maxItems =
       Number(field.max_items) > 0 ? Number(field.max_items) : 0;
-    const allowCreate =
+    const canCreate =
       actions.includes("create") &&
       field.key !== "role_sync_links" &&
       !/作成不可/.test(String(field.add_label || ""));
-    const addLabel =
-      typeof field.add_label === "string" &&
-      field.add_label.trim() !== ""
-        ? field.add_label.trim()
-        : "プリセットを追加";
+    const canDuplicate = actions.includes("duplicate");
+    const canRename = actions.includes("rename");
+    const canDelete = actions.includes("delete");
 
     const items = Array.isArray(value)
       ? value
           .filter((item) => item && typeof item === "object")
           .map((item) => Object.assign({}, item))
       : [];
-    const wrap = createEl("div", "cultivate-presets");
-    const listWrap = createEl("div", "cultivate-rows");
-    const cards = [];
     let idCounter = 0;
 
     function usedIds() {
       const ids = new Set();
-      cards.forEach((card) => ids.add(card.id));
       items.forEach((item) => {
-        if (item[idKey] !== undefined && item[idKey] !== null) {
+        if (
+          item[idKey] !== undefined &&
+          item[idKey] !== null &&
+          item[idKey] !== ""
+        ) {
           ids.add(String(item[idKey]));
         }
       });
@@ -1525,159 +1840,281 @@
       return id;
     }
 
-    function updateAddState() {
-      add.disabled =
-        !allowCreate || (maxItems > 0 && cards.length >= maxItems);
+    items.forEach((item) => {
+      if (
+        item[idKey] === undefined ||
+        item[idKey] === null ||
+        item[idKey] === ""
+      ) {
+        item[idKey] = nextId();
+      }
+    });
+
+    const wrap = createEl("div", "cultivate-presets");
+    const selectSlot = createEl("div", "cultivate-preset-select");
+    const actionsRow = createEl("div", "cultivate-preset-actions");
+    const renameRow = createEl("div", "cultivate-preset-rename");
+    renameRow.hidden = true;
+    const renameInput = createEl("input", "cultivate-input");
+    renameInput.type = "text";
+    renameInput.placeholder = "プリセット名";
+    const renameOk = createEl("button", "cultivate-save", "決定");
+    renameOk.type = "button";
+    const renameCancel = createEl(
+      "button",
+      "cultivate-mini",
+      "キャンセル"
+    );
+    renameCancel.type = "button";
+    renameRow.appendChild(renameInput);
+    renameRow.appendChild(renameOk);
+    renameRow.appendChild(renameCancel);
+    const fieldsWrap = createEl("div", "cultivate-preset-fields");
+    const emptyNote = createEl(
+      "div",
+      "cultivate-field__help",
+      "プリセットがありません。「新規」から作成してください。"
+    );
+
+    let selectedId = "";
+    let currentControls = [];
+    let selectApi = null;
+    let titleSyncTimer = 0;
+
+    function findIndex(id) {
+      return items.findIndex(
+        (item) => String(item[idKey] ?? "") === String(id)
+      );
     }
 
-    function makeCard(item) {
-      const source = item && typeof item === "object" ? item : {};
-      const existingId =
-        source[idKey] !== undefined &&
-        source[idKey] !== null &&
-        source[idKey] !== ""
-          ? String(source[idKey])
-          : nextId();
-      const card = createEl(
-        "div",
-        "cultivate-row cultivate-row--card cultivate-preset"
-      );
-      const head = createEl("div", "cultivate-preset__head");
-      const title = createEl("div", "cultivate-preset__title", "");
-      const headActions = createEl(
-        "div",
-        "cultivate-preset__actions"
-      );
+    function currentItem() {
+      return items[findIndex(selectedId)] || null;
+    }
 
-      const duplicate = createEl(
-        "button",
-        "cultivate-mini",
-        "複製"
-      );
-      duplicate.type = "button";
-      duplicate.hidden = !actions.includes("duplicate");
-      const remove = createEl(
-        "button",
-        "cultivate-mini cultivate-mini--danger",
-        "削除"
-      );
-      remove.type = "button";
-      remove.hidden = !actions.includes("delete");
-      headActions.appendChild(duplicate);
-      headActions.appendChild(remove);
-      head.appendChild(title);
-      head.appendChild(headActions);
-      card.appendChild(head);
+    function rememberSelection() {
+      cultivateState.presetSelections[field.key] = selectedId;
+    }
 
-      const controls = [];
+    function itemName(item) {
+      const name = item && item[nameKey];
+      if (
+        name === undefined ||
+        name === null ||
+        String(name).trim() === ""
+      ) {
+        return "（無名）";
+      }
+      return String(name);
+    }
+
+    function buildOptions() {
+      return items.map((item) => ({
+        value: String(item[idKey]),
+        label: itemName(item),
+      }));
+    }
+
+    function captureCurrent() {
+      const item = currentItem();
+      if (!item || currentControls.length === 0) {
+        return;
+      }
+      const values = {};
+      currentControls.forEach(({ field: sub, read }) => {
+        values[sub.key] = read();
+      });
+      Object.keys(values).forEach((key) => {
+        item[key] = values[key];
+      });
+    }
+
+    function captureCurrentSafe() {
+      try {
+        captureCurrent();
+        return true;
+      } catch (error) {
+        showToast(error.message || "入力値が不正です");
+        return false;
+      }
+    }
+
+    function updateSelectOptions() {
+      if (!selectApi) {
+        return;
+      }
+      selectApi.setOptions(buildOptions());
+      selectApi.setDisabled(items.length === 0);
+    }
+
+    function syncPresetTitle() {
+      window.clearTimeout(titleSyncTimer);
+      titleSyncTimer = window.setTimeout(() => {
+        try {
+          captureCurrent();
+          updateSelectOptions();
+        } catch (error) {
+          // 入力途中の不整合は無視する
+        }
+      }, 120);
+    }
+
+    function renderFields() {
+      fieldsWrap.innerHTML = "";
+      currentControls = [];
+      if (items.length === 0) {
+        fieldsWrap.appendChild(emptyNote);
+        return;
+      }
+      const item = currentItem();
+      if (!item) {
+        return;
+      }
       itemFields.forEach((sub) => {
         if (!sub || !sub.key || sub.key === idKey) {
           return;
         }
         const subValue = Object.prototype.hasOwnProperty.call(
-          source,
+          item,
           sub.key
         )
-          ? source[sub.key]
+          ? item[sub.key]
           : defaultFieldValue(sub);
         const control = buildCultivateField(sub, subValue);
-        controls.push({
-          key: sub.key,
+        currentControls.push({
+          field: sub,
           read: control.read,
           node: control.node,
         });
-        card.appendChild(control.node);
+        fieldsWrap.appendChild(control.node);
       });
-
-      const readItem = () => {
-        const obj = {};
-        obj[idKey] = existingId;
-        Object.keys(source).forEach((key) => {
-          if (
-            key !== idKey &&
-            !itemFields.some((sub) => sub && sub.key === key)
-          ) {
-            obj[key] = source[key];
-          }
-        });
-        controls.forEach(({ key, read }) => {
-          obj[key] = read();
-        });
-        return obj;
-      };
-
-      const nameControl = controls.find((c) => c.key === nameKey);
-      const updateTitle = () => {
-        let label = "";
-        if (nameControl) {
-          try {
-            label = String(nameControl.read() || "");
-          } catch (error) {
-            label = "";
-          }
-        }
-        title.textContent = label || "（無名）";
-      };
-      if (nameControl) {
-        nameControl.node.addEventListener("input", updateTitle);
-        nameControl.node.addEventListener("change", updateTitle);
-      }
-      updateTitle();
-
-      const entry = {
-        card,
-        id: existingId,
-        readItem,
-      };
-
-      remove.addEventListener("click", () => {
-        const index = cards.indexOf(entry);
-        if (index !== -1) {
-          cards.splice(index, 1);
-        }
-        card.remove();
-        updateAddState();
-      });
-
-      duplicate.addEventListener("click", () => {
-        if (maxItems > 0 && cards.length >= maxItems) {
-          return;
-        }
-        let snapshot;
-        try {
-          snapshot = readItem();
-        } catch (error) {
-          showToast(error.message || "入力値が不正です");
-          return;
-        }
-        const copy = Object.assign({}, snapshot);
-        copy[idKey] = nextId();
-        if (
-          copy[nameKey] !== undefined &&
-          copy[nameKey] !== null
-        ) {
-          copy[nameKey] = `${copy[nameKey]} のコピー`;
-        }
-        makeCard(copy);
-        updateAddState();
-      });
-
-      cards.push(entry);
-      listWrap.appendChild(card);
-      updateAddState();
     }
 
-    const add = createEl(
+    const createButton = createEl("button", "cultivate-mini", "新規");
+    createButton.type = "button";
+    createButton.hidden = !canCreate;
+    const renameButton = createEl(
       "button",
-      "cultivate-add",
-      `＋ ${addLabel}`
+      "cultivate-mini",
+      "名前変更"
     );
-    add.type = "button";
-    if (!allowCreate) {
-      add.hidden = true;
+    renameButton.type = "button";
+    renameButton.hidden = !canRename;
+    const deleteButton = createEl(
+      "button",
+      "cultivate-mini cultivate-mini--danger",
+      "削除"
+    );
+    deleteButton.type = "button";
+    deleteButton.hidden = !canDelete;
+    const duplicateButton = createEl(
+      "button",
+      "cultivate-mini",
+      "複製"
+    );
+    duplicateButton.type = "button";
+    duplicateButton.hidden = !canDuplicate;
+
+    function updateActionButtons() {
+      const empty = items.length === 0;
+      const atLimit = maxItems > 0 && items.length >= maxItems;
+      createButton.disabled = !canCreate || atLimit;
+      renameButton.disabled = !canRename || empty;
+      deleteButton.disabled = !canDelete || empty;
+      duplicateButton.disabled =
+        !canDuplicate || empty || atLimit;
     }
-    add.addEventListener("click", () => {
-      if (maxItems > 0 && cards.length >= maxItems) {
+
+    function handleSelectChange(nextValue) {
+      if (
+        nextValue === null ||
+        nextValue === undefined ||
+        nextValue === ""
+      ) {
+        return;
+      }
+      if (!captureCurrentSafe()) {
+        renderPreset();
+        return;
+      }
+      selectedId = String(nextValue);
+      rememberSelection();
+      renderPreset();
+      notifyCultivateChange();
+    }
+
+    function renderPreset() {
+      if (items.length === 0) {
+        selectedId = "";
+      } else if (selectedId === "" || findIndex(selectedId) === -1) {
+        const remembered =
+          cultivateState.presetSelections[field.key];
+        if (
+          remembered !== undefined &&
+          findIndex(remembered) !== -1
+        ) {
+          selectedId = String(remembered);
+        } else {
+          selectedId = String(items[0][idKey]);
+        }
+      }
+      rememberSelection();
+      selectSlot.innerHTML = "";
+      selectApi = createDiscordSelect(
+        buildOptions(),
+        selectedId,
+        false,
+        handleSelectChange,
+        field.label || field.key,
+        items.length === 0
+      );
+      selectSlot.appendChild(selectApi.node);
+      updateActionButtons();
+      renderFields();
+      renameRow.hidden = true;
+    }
+
+    renameButton.addEventListener("click", () => {
+      const item = currentItem();
+      if (!item || !captureCurrentSafe()) {
+        return;
+      }
+      renameInput.value = String(item[nameKey] ?? "");
+      renameRow.hidden = false;
+      renameInput.focus();
+      renameInput.select();
+    });
+    renameCancel.addEventListener("click", () => {
+      renameRow.hidden = true;
+    });
+    renameOk.addEventListener("click", () => {
+      const item = currentItem();
+      if (!item) {
+        return;
+      }
+      const nextName = renameInput.value.trim();
+      item[nameKey] = nextName;
+      const nameControl = currentControls.find(
+        (entry) => entry.field.key === nameKey
+      );
+      if (nameControl) {
+        const input = nameControl.node.querySelector(
+          "input, textarea"
+        );
+        if (input) {
+          input.value = nextName;
+        }
+      }
+      renameRow.hidden = true;
+      updateSelectOptions();
+      notifyCultivateChange();
+    });
+
+    createButton.addEventListener("click", () => {
+      if (
+        !canCreate ||
+        (maxItems > 0 && items.length >= maxItems) ||
+        !captureCurrentSafe()
+      ) {
         return;
       }
       const blank = {};
@@ -1686,17 +2123,83 @@
           blank[sub.key] = defaultFieldValue(sub);
         }
       });
-      blank[idKey] = nextId();
-      makeCard(blank);
-      updateAddState();
+      const newId = nextId();
+      blank[idKey] = newId;
+      items.push(blank);
+      selectedId = newId;
+      rememberSelection();
+      renderPreset();
+      notifyCultivateChange();
     });
 
-    items.forEach((item) => makeCard(item));
-    wrap.appendChild(listWrap);
-    wrap.appendChild(add);
+    duplicateButton.addEventListener("click", () => {
+      if (
+        !canDuplicate ||
+        items.length === 0 ||
+        (maxItems > 0 && items.length >= maxItems) ||
+        !captureCurrentSafe()
+      ) {
+        return;
+      }
+      const source = currentItem();
+      if (!source) {
+        return;
+      }
+      const copy = cloneValue(source);
+      const newId = nextId();
+      copy[idKey] = newId;
+      if (copy[nameKey] !== undefined && copy[nameKey] !== null) {
+        copy[nameKey] = `${copy[nameKey]} のコピー`;
+      }
+      const index = findIndex(selectedId);
+      items.splice(index + 1, 0, copy);
+      selectedId = newId;
+      rememberSelection();
+      renderPreset();
+      notifyCultivateChange();
+    });
+
+    deleteButton.addEventListener("click", () => {
+      if (!canDelete || items.length === 0) {
+        return;
+      }
+      const index = findIndex(selectedId);
+      if (index === -1) {
+        return;
+      }
+      items.splice(index, 1);
+      if (items.length === 0) {
+        selectedId = "";
+      } else {
+        const nextIndex = Math.min(index, items.length - 1);
+        selectedId = String(items[nextIndex][idKey]);
+      }
+      rememberSelection();
+      renderPreset();
+      notifyCultivateChange();
+    });
+
+    actionsRow.appendChild(createButton);
+    actionsRow.appendChild(renameButton);
+    actionsRow.appendChild(deleteButton);
+    actionsRow.appendChild(duplicateButton);
+
+    fieldsWrap.addEventListener("input", syncPresetTitle);
+    fieldsWrap.addEventListener("change", syncPresetTitle);
+
+    wrap.appendChild(selectSlot);
+    wrap.appendChild(actionsRow);
+    wrap.appendChild(renameRow);
+    wrap.appendChild(fieldsWrap);
+
+    renderPreset();
+
     return {
       node: wrapField(field, wrap),
-      read: () => cards.map((entry) => entry.readItem()),
+      read: () => {
+        captureCurrent();
+        return items.map((item) => cloneValue(item));
+      },
     };
   }
 
@@ -1736,6 +2239,7 @@
         }
         row.remove();
         updateAddState();
+        notifyCultivateChange();
       });
       rows.push(entry);
       rowsWrap.appendChild(row);
@@ -1748,7 +2252,10 @@
       `＋ ${field.add_label || "追加"}`
     );
     add.type = "button";
-    add.addEventListener("click", () => addRow(null));
+    add.addEventListener("click", () => {
+      addRow(null);
+      notifyCultivateChange();
+    });
 
     (Array.isArray(value) ? value : []).forEach((item) =>
       addRow(item)
@@ -1788,26 +2295,272 @@
       "cultivate-message" + (className ? ` ${className}` : "");
   }
 
+  function getAllCultivateGroups() {
+    if (!cultivateState.schema) {
+      return [];
+    }
+    return (cultivateState.schema.groups || []).filter(
+      (group) =>
+        group && Array.isArray(group.fields) && group.fields.length > 0
+    );
+  }
+
+  function getActiveCultivateGroup() {
+    const groups = getAllCultivateGroups();
+    if (groups.length === 0) {
+      return null;
+    }
+    const found = groups.find(
+      (group) =>
+        String(group.id || "") ===
+        String(cultivateState.activeGroupId || "")
+    );
+    return found || groups[0];
+  }
+
+  function stableStringify(value) {
+    if (value === null || typeof value !== "object") {
+      return JSON.stringify(value);
+    }
+    if (Array.isArray(value)) {
+      return `[${value.map(stableStringify).join(",")}]`;
+    }
+    return (
+      "{" +
+      Object.keys(value)
+        .sort()
+        .map(
+          (key) =>
+            `${JSON.stringify(key)}:${stableStringify(value[key])}`
+        )
+        .join(",") +
+      "}"
+    );
+  }
+
+  function valuesEqual(a, b) {
+    const left = a === undefined ? null : a;
+    const right = b === undefined ? null : b;
+    return stableStringify(left) === stableStringify(right);
+  }
+
+  function allCultivateFields() {
+    const result = [];
+    (cultivateState.schema?.groups || []).forEach((group) => {
+      (group.fields || []).forEach((field) => {
+        if (field && field.key) {
+          result.push(field);
+        }
+      });
+    });
+    return result;
+  }
+
+  function computeDirtyKeys() {
+    const keys = [];
+    allCultivateFields().forEach((field) => {
+      const hasDraft = Object.prototype.hasOwnProperty.call(
+        cultivateState.draft,
+        field.key
+      );
+      const hasSaved = Object.prototype.hasOwnProperty.call(
+        cultivateState.settings,
+        field.key
+      );
+      const draftValue = hasDraft
+        ? cultivateState.draft[field.key]
+        : defaultFieldValue(field);
+      const savedValue = hasSaved
+        ? cultivateState.settings[field.key]
+        : defaultFieldValue(field);
+      if (!valuesEqual(draftValue, savedValue)) {
+        keys.push(field.key);
+      }
+    });
+    return keys;
+  }
+
+  function captureActiveGroupDraft() {
+    cultivateState.captureError = "";
+    const group = getActiveCultivateGroup();
+    if (!group || !cultivateState.groupControls) {
+      return true;
+    }
+    try {
+      const values = {};
+      cultivateState.groupControls.forEach(({ field, read }) => {
+        values[field.key] = read();
+      });
+      Object.assign(cultivateState.draft, values);
+      return true;
+    } catch (error) {
+      cultivateState.captureError =
+        error && error.message ? error.message : "入力値が不正です";
+      return false;
+    }
+  }
+
+  function updateCultivateSaveBar() {
+    const bar = document.getElementById("cultivate-savebar");
+    const text = document.getElementById("cultivate-savebar-text");
+    const button = document.getElementById("cultivate-savebar-button");
+    if (!bar || !text || !button) {
+      return;
+    }
+    if (
+      cultivateState.status !== "ready" ||
+      !authState.permission ||
+      !authState.permission.allowed
+    ) {
+      bar.classList.remove("is-visible");
+      return;
+    }
+    const dirtyKeys = computeDirtyKeys();
+    const dirty =
+      dirtyKeys.length > 0 || Boolean(cultivateState.captureError);
+    if (!dirty) {
+      bar.classList.remove("is-visible");
+      text.textContent = "未保存の変更があります";
+      text.className = "cultivate-savebar__text";
+      button.disabled = false;
+      return;
+    }
+    bar.classList.add("is-visible");
+    if (cultivateState.captureError) {
+      text.textContent = cultivateState.captureError;
+      text.className = "cultivate-savebar__text is-error";
+    } else {
+      text.textContent = "未保存の変更があります";
+      text.className = "cultivate-savebar__text";
+    }
+    button.disabled = false;
+  }
+
+  function notifyCultivateChange() {
+    captureActiveGroupDraft();
+    updateCultivateSaveBar();
+  }
+
+  function selectCultivateGroup(groupId) {
+    if (
+      String(cultivateState.activeGroupId || "") ===
+      String(groupId || "")
+    ) {
+      return;
+    }
+    if (!captureActiveGroupDraft()) {
+      updateCultivateSaveBar();
+      return;
+    }
+    cultivateState.activeGroupId = String(groupId || "");
+    renderCultivateSettings();
+    updateCultivateSaveBar();
+  }
+
+  async function saveCultivateDraft() {
+    const bar = document.getElementById("cultivate-savebar");
+    const text = document.getElementById("cultivate-savebar-text");
+    const button = document.getElementById("cultivate-savebar-button");
+    if (!bar || !text || !button) {
+      return;
+    }
+    if (!authState.accessToken) {
+      updateCultivateSaveBar();
+      return;
+    }
+    if (!captureActiveGroupDraft()) {
+      updateCultivateSaveBar();
+      return;
+    }
+    const dirtyKeys = computeDirtyKeys();
+    if (dirtyKeys.length === 0) {
+      updateCultivateSaveBar();
+      return;
+    }
+    const values = {};
+    dirtyKeys.forEach((key) => {
+      if (
+        Object.prototype.hasOwnProperty.call(cultivateState.draft, key)
+      ) {
+        values[key] = cloneValue(cultivateState.draft[key]);
+      } else {
+        const field = allCultivateFields().find(
+          (item) => item.key === key
+        );
+        values[key] = field ? defaultFieldValue(field) : null;
+      }
+    });
+    const guildId = cultivateState.guildId || authState.guildId || "";
+    button.disabled = true;
+    text.textContent = "保存中…";
+    text.className = "cultivate-savebar__text";
+    try {
+      const response = await fetch(
+        `${getApiBase()}/activity/settings`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${authState.accessToken}`,
+          },
+          body: JSON.stringify({ guild_id: guildId, values }),
+        }
+      );
+      if (!response.ok) {
+        throw new Error(
+          await readErrorBody(response, "保存に失敗しました")
+        );
+      }
+      const data = await response.json();
+      const applied = Array.isArray(data.applied) ? data.applied : [];
+      applied.forEach((key) => {
+        if (Object.prototype.hasOwnProperty.call(values, key)) {
+          cultivateState.settings[key] = cloneValue(values[key]);
+        }
+      });
+      const skipped = Array.isArray(data.skipped) ? data.skipped : [];
+      skipped.forEach((entry) => {
+        const key = entry && entry.key ? entry.key : "";
+        if (!key) {
+          return;
+        }
+        if (
+          Object.prototype.hasOwnProperty.call(
+            cultivateState.settings,
+            key
+          )
+        ) {
+          cultivateState.draft[key] = cloneValue(
+            cultivateState.settings[key]
+          );
+        }
+      });
+      updateCultivateSaveBar();
+      if (skipped.length > 0) {
+        showToast(
+          "保存しました（一部の設定はスキップ: " +
+            `${skipped.map((s) => s.key).join(", ")}）`
+        );
+      } else {
+        showToast("保存しました");
+      }
+    } catch (error) {
+      text.textContent =
+        error && error.message
+          ? error.message
+          : "保存に失敗しました";
+      text.className = "cultivate-savebar__text is-error";
+      button.disabled = false;
+    }
+  }
+
   function renderCultivateSettings() {
     if (!cultivateContent) {
       return;
     }
-    cultivateContent.innerHTML = "";
-    const groups = (cultivateState.schema.groups || []).filter(
-      (group) =>
-        group && Array.isArray(group.fields) && group.fields.length > 0
-    );
-
-    const meta = cultivateState.guildMeta || {};
-    const summary = createEl("div", "cultivate-summary");
-    const serverName = meta.name || cultivateState.guildId || "";
-    summary.textContent =
-      `${serverName ? `サーバー: ${serverName} / ` : ""}` +
-      `Bot ID: ${cultivateState.botId || ""}\n` +
-      "変更して「保存」を押すと Bot に反映されます。";
-    cultivateContent.appendChild(summary);
-
+    const groups = getAllCultivateGroups();
     if (groups.length === 0) {
+      cultivateContent.innerHTML = "";
       cultivateContent.appendChild(
         makeLockView(
           "📭",
@@ -1815,32 +2568,72 @@
           "この Bot には設定スキーマが登録されていません。"
         )
       );
+      updateCultivateSaveBar();
       return;
     }
+    if (cultivateSubtitle) {
+      const meta = cultivateState.guildMeta || {};
+      const serverName = meta.name || cultivateState.guildId || "";
+      cultivateSubtitle.textContent =
+        "Bot 設定" + (serverName ? ` / ${serverName}` : "");
+    }
+    if (
+      !cultivateState.activeGroupId ||
+      !groups.some(
+        (group) =>
+          String(group.id || "") ===
+          String(cultivateState.activeGroupId)
+      )
+    ) {
+      cultivateState.activeGroupId = String(groups[0].id || "");
+    }
+    const activeGroup = getActiveCultivateGroup();
 
-    const apiBase = getApiBase();
-    const guildId = cultivateState.guildId || authState.guildId || "";
+    cultivateContent.innerHTML = "";
+    const sidebar = createEl("nav", "cultivate-sidebar");
+    sidebar.setAttribute("aria-label", "設定カテゴリ");
+    groups.forEach((group) => {
+      const button = createEl(
+        "button",
+        "cultivate-nav-item",
+        group.label || group.id || "設定"
+      );
+      button.type = "button";
+      const groupId = String(group.id || "");
+      if (groupId === String(cultivateState.activeGroupId)) {
+        button.classList.add("is-active");
+        button.setAttribute("aria-current", "true");
+      }
+      button.dataset.groupId = groupId;
+      button.addEventListener("click", () =>
+        selectCultivateGroup(groupId)
+      );
+      sidebar.appendChild(button);
+    });
 
-    groups.forEach((group, groupIndex) => {
-      const details = createEl("details", "cultivate-group");
-      if (group.id) {
-        details.dataset.groupId = String(group.id);
-      }
-      if (groupIndex === 0) {
-        details.open = true;
-      }
-      details.appendChild(
+    const main = createEl("section", "cultivate-main");
+    if (activeGroup) {
+      const header = createEl("div", "cultivate-main-header");
+      header.appendChild(
         createEl(
-          "summary",
-          "",
-          group.label || group.id || "設定"
+          "div",
+          "cultivate-main-title",
+          activeGroup.label || activeGroup.id || "設定"
         )
       );
-      const body = createEl("div", "cultivate-group__body");
-      details.appendChild(body);
+      if (activeGroup.description) {
+        header.appendChild(
+          createEl(
+            "div",
+            "cultivate-main-desc",
+            activeGroup.description
+          )
+        );
+      }
+      main.appendChild(header);
 
       const controls = [];
-      (group.fields || []).forEach((field) => {
+      (activeGroup.fields || []).forEach((field) => {
         if (!field || !field.key) {
           return;
         }
@@ -1849,86 +2642,39 @@
           currentFieldValue(field)
         );
         controls.push({ field, read: control.read });
-        body.appendChild(control.node);
+        main.appendChild(control.node);
       });
+      cultivateState.groupControls = controls;
+    } else {
+      cultivateState.groupControls = [];
+    }
 
-      const save = createEl("button", "cultivate-save", "保存");
-      save.type = "button";
-      const message = createEl("div", "cultivate-message");
-      body.appendChild(save);
-      body.appendChild(message);
+    main.addEventListener("input", notifyCultivateChange);
+    main.addEventListener("change", notifyCultivateChange);
 
-      save.addEventListener("click", async () => {
-        const values = {};
-        try {
-          controls.forEach(({ field, read }) => {
-            values[field.key] = read();
-          });
-        } catch (error) {
-          setCultivateMessage(
-            message,
-            error.message || "入力値が不正です",
-            "is-error"
-          );
-          return;
-        }
-        if (!authState.accessToken) {
-          setCultivateMessage(message, "認証が必要です", "is-error");
-          return;
-        }
-        save.disabled = true;
-        setCultivateMessage(message, "保存中…", "");
-        try {
-          const response = await fetch(
-            `${apiBase}/activity/settings`,
-            {
-              method: "POST",
-              headers: {
-                "Content-Type": "application/json",
-                Authorization: `Bearer ${authState.accessToken}`,
-              },
-              body: JSON.stringify({ guild_id: guildId, values }),
-            }
-          );
-          if (!response.ok) {
-            throw new Error(
-              await readErrorBody(response, "保存に失敗しました")
-            );
-          }
-          const data = await response.json();
-          (data.applied || []).forEach((key) => {
-            if (
-              Object.prototype.hasOwnProperty.call(values, key)
-            ) {
-              cultivateState.settings[key] = values[key];
-            }
-          });
-          const skipped = Array.isArray(data.skipped)
-            ? data.skipped
-            : [];
-          if (skipped.length > 0) {
-            const keys = skipped.map((s) => s.key).join(", ");
-            setCultivateMessage(
-              message,
-              `保存しました（Bot 専用の設定はスキップ: ${keys}）`,
-              "is-ok"
-            );
-          } else {
-            setCultivateMessage(message, "保存しました", "is-ok");
-          }
-        } catch (error) {
-          setCultivateMessage(
-            message,
-            error.message || "保存に失敗しました",
-            "is-error"
-          );
-        } finally {
-          save.disabled = false;
-        }
-      });
+    cultivateContent.appendChild(sidebar);
+    cultivateContent.appendChild(main);
+    updateCultivateSaveBar();
+  }
 
-      cultivateContent.appendChild(details);
+  const cultivateSidebarToggle = document.getElementById(
+    "cultivate-sidebar-toggle"
+  );
+  if (cultivateSidebarToggle) {
+    cultivateSidebarToggle.addEventListener("click", () => {
+      const collapsed =
+        cultivateApp.classList.toggle("is-sidebar-collapsed");
+      cultivateSidebarToggle.setAttribute(
+        "aria-expanded",
+        collapsed ? "false" : "true"
+      );
     });
+  }
+  const cultivateSaveButton = document.getElementById(
+    "cultivate-savebar-button"
+  );
+  if (cultivateSaveButton) {
+    cultivateSaveButton.addEventListener("click", saveCultivateDraft);
   }
 
   // ------------------------------------------------------------

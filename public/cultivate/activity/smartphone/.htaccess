@@ -1,0 +1,5 @@
+# Discord Activity のプロキシ経由（frame_id クエリ付き）以外の直接アクセスを拒否する
+# ローカル確認は python -m http.server などの開発サーバー（.htaccess 非適用）を使う
+RewriteEngine On
+RewriteCond %{QUERY_STRING} !(^|&)frame_id=
+RewriteRule ^(index\.html)?$ - [F,L]
